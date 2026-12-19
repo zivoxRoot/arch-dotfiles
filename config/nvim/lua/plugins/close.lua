@@ -1,6 +1,6 @@
 return {
-	"Alexerby/close.nvim",
-	config = function()
-		require("close").setup()
-	end,
+  "Alexerby/close.nvim",
+  config = function()
+    require("close").setup()
+  end,
 }

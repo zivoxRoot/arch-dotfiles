@@ -24,6 +24,13 @@ ripgrep
 fd
 bat
 
+# Development tooling
+nodejs
+npm
+tree-sitter
+tree-sitter-cli
+gcc
+
 # Various programs
 rsync
 
