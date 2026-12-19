@@ -1,47 +1,62 @@
+# GUI
 nautilus
 foot
 mpv
 imv
 telegram-desktop
 obsidian
+rofi
 
-fastfetch
-
-git
-docker
-
-bluez
-bluez-utils
-syncthing
-rsync
-
-pipewire
-pipewire-alsa
-pipewire-pulse
-wireplumber
-alsa-utils
-
-tmux
+# Desktop UI & UX
+matugen
+awww
 wl-clipboard
+
+# Development
+tmux
 neovim
 yazi
-man-db
-tree
-zoxide
+git
+docker
 eza
 lazygit
 ripgrep
 fd
 bat
 
-tlp
+# Various programs
+rsync
 
+# Sound
+pipewire
+pipewire-alsa
+pipewire-pulse
+wireplumber
+alsa-utils
+
+# Terminal
+man-db
+tree
+zoxide
+
+# Background
+tlp
+bluez
+bluez-utils
+syncthing
+
+# Zsh
 zsh-autosuggestions
 zsh-syntax-highlighting
 zsh-completions
 
+# Fonts
 ttf-cascadia-code-nerd
 ttf-jetbrains-mono-nerd
 
+# Dependencies
 unzip
 base-devel
+
+# Misc
+fastfetch

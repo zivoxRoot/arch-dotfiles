@@ -1,7 +1,12 @@
+# GUI
 claude-desktop-extra
 claude-code
-python-validity
 zen-bonsai-browser-bin
+
+# UI
 bibata-cursor-theme-bin
 zsh-pure-prompt
+
+# Utility
 gomi-bin
+python-validity

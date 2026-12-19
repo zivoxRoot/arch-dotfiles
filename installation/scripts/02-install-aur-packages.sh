@@ -8,4 +8,4 @@ SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 . "$SCRIPTS_ROOT/common.sh"
 
 info "Installing paru packages"
-paru -S --needed --noconfirm - < "$SCRIPTS_ROOT/../packages/aur.txt"
+grep -Ev '^[[:space:]]*(#|$)' "$SCRIPTS_ROOT/../packages/aur.txt" | paru -S --needed --noconfirm -

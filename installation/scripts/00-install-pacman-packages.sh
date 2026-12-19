@@ -8,4 +8,4 @@ SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 . "$SCRIPTS_ROOT/common.sh"
 
 info "Installing pacman packages"
-sudo pacman -S --needed --noconfirm - < "$SCRIPTS_ROOT/../packages/packages.txt"
+grep -Ev '^[[:space:]]*(#|$)' "$SCRIPTS_ROOT/../packages/packages.txt" | sudo pacman -S --needed --noconfirm -
