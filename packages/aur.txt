@@ -1,0 +1,7 @@
+claude-desktop-extra
+claude-code
+python-validity
+zen-bonsai-browser-bin
+bibata-cursor-theme-bin
+zsh-pure-prompt
+gomi-bin

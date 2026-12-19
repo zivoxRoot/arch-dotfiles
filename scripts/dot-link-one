@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+	echo -e "Symlinks a file or directory SRC to DEST. Creates DEST if it doesn't exist\n"
+	echo -e "Usage: $0 [OPTIONS] SRC DEST\n"
+	echo "OPTIONS"
+	echo "--help | -h: show help menu"
+	echo "--dry-run | -d: show what it would do"
+	echo -e "--backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak\n"
+	echo "SRC"
+	echo -e "The path of the file to symlink to DEST\n"
+	echo "DEST"
+	echo -e "The directory in which links to SRC are created\n"
+	echo "Returns 0 on successful linking, 1 on error, 2 on skipping (file already exists, not in --backup mode), 3 on links already ok"
+}
+
+DRY_RUN=0
+BACKUP=0
+SRC=""
+DEST=""
+
+backup() {
+	local out
+	out="$1.$(date +'%F-%T').bak"
+	if [[ $DRY_RUN -eq 1 ]]; then
+		echo "[DRY RUN] Would back up $1 to $out"
+	else
+		mv "$1" "$out"
+	fi
+}
+
+while [[ $# -gt 0 ]]; do
+	case $1 in
+		--help|-h) usage; exit 0 ;;
+		--backup|-b) BACKUP=1; shift ;;
+		--dry-run|-d) DRY_RUN=1; shift ;;
+		-*) die "Unknown option $1, --help for usage" ;;
+		*)
+			if [[ $SRC == "" ]]; then
+				SRC="$1"
+			elif [[ $DEST == "" ]]; then
+				DEST="$1"
+			else
+				die "Too many arguments, should have SRC and DEST"
+			fi
+			shift
+			;;
+	esac
+done
+
+if [[ $SRC == "" || $DEST == "" ]]; then
+	die "Not enough arguments, should have SRC and DEST"
+fi
+
+SRC="$(realpath -s "$SRC")"
+[[ -e $SRC ]] || die "SRC does not exist: $SRC"
+mkdir -p "$DEST"
+
+main() {
+	c=$(basename "$SRC")
+
+	# Is a symlink or file already exists?
+	if [[ -L "$DEST/$c" || -e "$DEST/$c" ]]; then
+		# Is symlink & points to src?
+		if [[ -L "$DEST/$c" && "$(readlink "$DEST/$c")" == "$SRC" ]]; then
+			info "Already symlinked correctly, skipping $c"
+			return 3
+		elif [[ $BACKUP -eq 1 ]]; then
+			if [[ -L "$DEST/$c" ]]; then
+				warn "Symlink pointing to wrong file: $DEST/$c, backing it up"
+			else
+				warn "$DEST/$c already exists, backing it up"
+			fi
+			backup "$DEST/$c"
+		else
+			if [[ -L "$DEST/$c" ]]; then
+				warn "Symlink pointing to wrong file: $DEST/$c, skipping"
+			else
+				warn "$DEST/$c already exists, skipping"
+			fi
+			return 2
+		fi
+	fi
+
+	# Symlink or dry run
+	if [[ $DRY_RUN -eq 1 ]]; then
+		echo "[DRY RUN] would symlink $SRC to $DEST/$c"
+	else
+		ln -s "$SRC" "$DEST/$c"
+		ok "symlinked $SRC to $DEST/$c"
+	fi
+	return 0
+}
+
+main

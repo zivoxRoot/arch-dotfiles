@@ -1,0 +1,8 @@
+require("animations")
+require("monitors")
+require("startup")
+require("env")
+require("look")
+require("input")
+require("keybinds")
+require("rules")

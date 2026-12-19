@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+
+# Shows or hides a list of desktop apps
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+	echo -e "Show or hide (default) a list of desktop apps passed as arguments\n"
+	echo -e "Usage: $0 [OPTIONS] [DESKTOP APPS...]\n"
+	echo "OPTIONS"
+	echo -e "--help | -h: show help menu\n"
+	echo -e "--dry-run | -d: show what it would do\n"
+	echo -e "--show | -s: show DESKTOP APPS\n"
+}
+
+SOURCE="/usr/share/applications"
+TARGET="$HOME/.local/share/applications"
+
+HIDE=1
+SHOW=0
+DRY_RUN=0
+APPS=()
+
+HIDDEN=0
+SHOWN=0
+NOT_EXIST=0
+
+while [[ $# -gt 0 ]]; do
+	case $1 in
+		--help|-h) usage; exit 0 ;;
+		--show|-s) SHOW=1; HIDE=0; shift ;;
+		--dry-run|-d) DRY_RUN=1; shift ;;
+		-*) die "Unknown option $1, --help for usage" ;;
+		*)
+			APPS+=($1)
+			shift
+			;;
+	esac
+done
+
+show_summary() {
+	echo
+
+	if [[ $DRY_RUN -eq 1 ]]; then
+		ok "Dry run finished"
+	else
+		ok "App hiding finished"
+	fi
+
+	if [[ $HIDDEN -gt 0 ]]; then
+		if [[ $DRY_RUN -eq 1 ]]; then
+			info "$HIDDEN apps would get hidden"
+		else
+			info "$HIDDEN apps hidden"
+		fi
+	fi
+	if [[ $SHOWN -gt 0 ]]; then
+		if [[ $DRY_RUN -eq 1 ]]; then
+			info "$SHOWN apps would get shown"
+		else
+			info "$SHOWN apps shown"
+		fi
+	fi
+	if [[ $NOT_EXIST -gt 0 ]]; then
+		warn "$NOT_EXIST apps don't exist"
+	fi
+}
+
+hide_app() {
+	HIDDEN=$((HIDDEN + 1))
+	if [[ DRY_RUN -eq 1 ]]; then
+		echo "[DRY RUN] would hide $f"
+		return 0
+	fi
+	sed -i \
+		-e '/^NoDisplay=/d' \
+		-e '/^\[Desktop Entry\]/a NoDisplay=true' "$TARGET/$1"
+}
+
+show_app() {
+	SHOWN=$((SHOWN + 1))
+	if [[ DRY_RUN -eq 1 ]]; then
+		echo "[DRY RUN] would show $f"
+		return 0
+	fi
+	sed -i '/^NoDisplay=/d' "$TARGET/$1"
+}
+
+mkdir -p "$TARGET"
+
+main() {
+	[[ ${#APPS[@]} -gt 0 ]] || die "No apps given"
+	for f in "${APPS[@]}"; do
+		[[ -e "$SOURCE/$f" ]] || { warn "App '$f' doesn't exist"; NOT_EXIST=$((NOT_EXIST + 1)); continue; }
+		[[ $DRY_RUN -eq 0 && -e "$TARGET/$f" ]] || cp "$SOURCE/$f" "$TARGET/$f"
+		if [[ HIDE -eq 1 ]]; then
+			hide_app "$f"
+		else
+			show_app "$f"
+		fi
+	done
+
+	# Reload rofi cache
+	[[ $DRY_RUN -eq 0 && -e "$HOME/.cache/rofi" ]] && rm -rf "$HOME/.cache/rofi"
+
+	show_summary
+
+	return 0
+}
+
+main

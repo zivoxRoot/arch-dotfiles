@@ -1,0 +1,110 @@
+# fpath (must come BEFORE compinit)
+fpath+=(/usr/share/zsh/site-functions)          # pure-prompt (AUR package installs here)
+fpath+=(/usr/share/zsh/site-functions)          # zsh-completions also lands here
+
+# Completion
+autoload -Uz compinit && compinit
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
+
+# History
+HISTSIZE=10000
+SAVEHIST=10000
+HISTFILE="$HOME/.zsh_history"
+setopt appendhistory
+setopt sharehistory
+setopt hist_ignore_space
+setopt hist_ignore_all_dups
+setopt hist_save_no_dups
+setopt hist_ignore_dups
+setopt hist_find_no_dups
+
+# Options
+setopt autocd
+setopt correct
+
+# Keybindings
+bindkey -e
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^X^E' edit-command-line
+bindkey '^[f' autosuggest-accept
+bindkey '^N' history-search-forward
+bindkey '^P' history-search-backward
+
+# Aliases
+# Movement
+alias ..="cd ..";
+alias ...="cd ../..";
+alias ....="cd ../../..";
+alias .....="cd ../../../..";
+alias ......="cd ../../../../..";
+alias .2="cd ../..";
+alias .3="cd ../../..";
+alias .4="cd ../../../..";
+alias .5="cd ../../../../..";
+alias .6="cd ../../../../../..";
+
+# Listing
+alias l="eza --color=always --git --icons=always --group-directories-last --no-filesize --no-time --no-user --no-permissions --long";
+alias ls="eza --color=always --git --icons=always --group-directories-last --no-filesize --no-time --no-user --no-permissions ";
+alias la="eza --color=always --git --icons=always --group-directories-last --no-filesize --no-time --no-user --no-permissions --long --all  ";
+alias ll="eza --color=always --git --icons=always --group-directories-last --long --all";
+alias lt="eza --color=always --git --icons=always --group-directories-last -T -L 3 ";
+alias l.= "eza --color=always --git --icons=always --group-directories-last -d .*";
+
+# Git
+alias g="git";
+alias gi="git init";
+alias gs="git status -s";
+alias ga="git add .";
+alias gc="git commit -qm";
+alias gp="git push -q";
+alias gP="git pull";
+alias gd="git diff";
+alias gl="git log --oneline --graph --decorate";
+alias gll="git log --graph --decorate";
+alias gb="git branch";
+alias gbd="git branch -d";
+alias gsw="git switch";
+alias gbs="git switch -c";
+alias gm="git merge";
+alias gcl="git clone";
+
+# Vim
+alias v="nvim";
+alias vi="nvim";
+alias vim="nvim";
+
+# Others
+alias fzf="fzf --preview 'bat --style=numbers --color=always {}'";
+alias y="yazi";
+alias lg="lazygit";
+alias bat="bat";
+alias cat="bat -p";
+alias mkdir="mkdir -p";
+alias rm="gomi";
+alias rmdir="gomi";
+alias restore="gomi --restore";
+alias mv="mv -i";
+alias cp="cp -ri";
+alias q="exit";
+
+# Functions
+mkcd() {
+  mkdir -p -- "$1" && cd "$1"
+}
+
+# Exports
+export EDITOR=nvim
+
+# Tools
+source <(fzf --zsh)
+eval "$(zoxide init --cmd cd zsh)"
+
+# Plugins
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Prompt
+autoload -U promptinit; promptinit
+prompt pure
