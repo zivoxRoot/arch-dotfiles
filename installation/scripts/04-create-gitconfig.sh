@@ -17,7 +17,7 @@ read -p "Enter your git email: " email
 
 cat <<EOF > "$HOME/.gitconfig"
 [user]
-  username = $username
+  name = $username
   email = $email
 
 [init]
