@@ -45,6 +45,7 @@ alsa-utils
 man-db
 tree
 zoxide
+rmpc
 
 # Background
 tlp

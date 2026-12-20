@@ -8,9 +8,11 @@ hl.on("hyprland.start", function()
 
   -- Startup apps
   hl.exec_cmd("Telegram")
+  hl.exec_cmd("obsidian")
   hl.exec_cmd("zen")
   hl.exec_cmd("footclient", { workspace = 3 })
   hl.exec_cmd("claude-desktop", { workspace = 4 })
+  hl.exec_cmd("footclient rmpc", { workspace = 9 })
 
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
 end)
