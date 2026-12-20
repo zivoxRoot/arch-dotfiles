@@ -68,6 +68,7 @@ ttf-jetbrains-mono-nerd
 # Dependencies
 unzip
 base-devel
+chafa
 
 # Misc
 fastfetch
