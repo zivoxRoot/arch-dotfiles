@@ -41,7 +41,7 @@ show_options() {
     warn "No option passed to display in rofi"
     exit 0
   fi
-  printf '%s\n' "$@" | rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy
+  pkill rofi || printf "%s\n" "$@" | rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy
 }
 
 MENUS=(
@@ -61,7 +61,7 @@ menu_system() {
   case $choice in
     "Wifi") notify-send "Wifi" ;;
     "Bluetooth") notify-send "Bluetooth" ;;
-    *) notify-send "Doesn't exist'" ;;
+    *) notify-send "Doesn't exist" ;;
   esac
 }
 
@@ -76,7 +76,7 @@ menu_appearance() {
   case $choice in
     "Toggle theme") notify-send "Toggle theme" ;;
     "Switch wallpaper") notify-send "Switch wallpaper" ;;
-    *) notify-send "Doesn't exist'" ;;
+    *) notify-send "Doesn't exist" ;;
   esac
 }
 
@@ -95,7 +95,7 @@ menu_backup() {
     "Backup to USB") notify-send "Backup to USB" ;;
     "Restore from PI") notify-send "Restore from PI" ;;
     "Restore from USB") notify-send "Restore from USB" ;;
-    *) notify-send "Doesn't exist'" ;;
+    *) notify-send "Doesn't exist" ;;
   esac
 }
 
