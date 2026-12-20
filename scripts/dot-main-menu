@@ -59,7 +59,7 @@ menu_system() {
   choice=$(show_options "${options[@]}")
 
   case $choice in
-    "Wifi") notify-send "Wifi" ;;
+    "Wifi") dot-wifi-manage ;;
     "Bluetooth") notify-send "Bluetooth" ;;
     *) notify-send "Doesn't exist" ;;
   esac

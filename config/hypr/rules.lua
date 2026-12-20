@@ -39,3 +39,11 @@ hl.window_rule({
   match = { class = "md.obsidian.Obsidian" },
   workspace = 10,
 })
+
+-- Float wifi impala foot terminal
+hl.window_rule({
+  name = "wifi-impala-float",
+  match = { class = "wifi-impala" },
+  float = 1,
+  center = 1,
+})
