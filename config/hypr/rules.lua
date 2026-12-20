@@ -55,3 +55,11 @@ hl.window_rule({
   float = 1,
   center = 1,
 })
+
+-- Float wallpaper selector foot terminal
+hl.window_rule({
+  name = "wallpaper-selector-float",
+  match = { class = "wallpaper-selector" },
+  float = 1,
+  center = 1,
+})

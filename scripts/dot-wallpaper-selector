@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+
+# Select a wallpaper from ~/Pictures/Wallpapers using fzf
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_G=$'\e[32m'; C_0=$'\e[0m'
+else
+	C_G=''; C_0=''
+fi
+
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+
+usage() {
+  cat <<EOF
+Select a wallpaper from ~/Pictures/Wallpapers using fzf
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+EOF
+}
+
+if [[ $# -gt 0 ]]; then
+  if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
+    usage
+    exit 0
+  fi
+fi
+
+WALLPAPERS_PATH="$HOME/Pictures/Wallpapers"
+
+TARGET=$(find "$WALLPAPERS_PATH" -type f | fzf --preview 'chafa -f sixel -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}')
+ok "Got wallpaper $TARGET"
+dot-switch-wallpaper "$TARGET"
