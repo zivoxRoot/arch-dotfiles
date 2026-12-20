@@ -96,6 +96,7 @@ mkcd() {
 
 # Exports
 export EDITOR=nvim
+export PATH="$HOME/.local/bin:$PATH"
 
 # Tools
 source <(fzf --zsh)
