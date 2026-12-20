@@ -1,0 +1,134 @@
+@import "~/.local/state/dotfiles/rofi-colors.rasi"
+
+configuration {
+    lazy-grab: true;
+    parse-hosts: false;
+    parse-known-hosts: false;
+
+    cache-dir: "/tmp/rofi-cache";
+    max-history-size: 25;
+
+    show-icons: true;
+    icon-theme: "Papirus-Dark";
+    font: "CaskaydiaCove Nerd Font Mono 11";
+
+    display-drun: " Apps";
+    display-run: " Run";
+
+    kb-remove-to-eol: "Control+i";
+    kb-cancel: "Escape";
+    kb-remove-char-back: "BackSpace,Shift+BackSpace";
+    kb-accept-entry: "Return,KP_Enter";
+    kb-row-up: "Up,Control+k,Control+p";
+    kb-row-down: "Down,Control+j,Control+n";
+
+    scroll-method: 0;
+    click-to-exit: true;
+}
+
+* {
+    normal-background:          @surface;
+    normal-foreground:          @on-surface;
+    selected-normal-background: @primary;
+    selected-normal-foreground: @on-primary;
+    active-background:          @surface;
+    active-foreground:          @tertiary;
+    urgent-background:          @surface;
+    urgent-foreground:          @error;
+
+    alternate-normal-background: @normal-background;
+    alternate-normal-foreground: @normal-foreground;
+    alternate-active-background: @active-background;
+    alternate-active-foreground: @active-foreground;
+    alternate-urgent-background: @urgent-background;
+    alternate-urgent-foreground: @urgent-foreground;
+
+    background-color: transparent;
+    text-color:       @normal-foreground;
+}
+
+window {
+    location: center;
+    anchor: center;
+    width: 30%;
+    border: 2px;
+    border-color: @selected-normal-background;
+    border-radius: 12px;
+    padding: 20px;
+    background-color: @surface;
+    border-color:     @primary;
+}
+
+mainbox {
+    children: [ inputbar, message, listview ];
+    spacing: 15px;
+    border: 0;
+    padding: 0;
+}
+
+inputbar {
+    children: [ prompt, entry ];
+    spacing: 10px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: @surface-container-high;
+    text-color:       @on-surface;
+}
+
+prompt { text-color: @primary; }
+
+prompt { font: "JetBrainsMono Nerd Font Bold 11"; }
+
+entry {
+    placeholder: "Search...";
+    cursor: text;
+    text-color:        @on-surface;
+    placeholder-color: @on-surface-variant;
+}
+
+textbox {
+    padding: 8px 12px;
+    border-radius: 6px;
+    markup: true;
+    font: "JetBrainsMono Nerd Font Bold 11";
+    horizontal-align: 0.5;
+}
+
+listview {
+    columns: 1;
+    lines: 8;
+    cycle: true;
+    scrollbar: false;
+    spacing: 8px;
+    fixed-height: false;
+    border: 0;
+    padding: 0;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    spacing: 6px;
+    border: 0;
+}
+
+element normal.normal   { background-color: @normal-background;          text-color: @normal-foreground; }
+element selected.normal { background-color: @selected-normal-background; text-color: @selected-normal-foreground; }
+element normal.active   { text-color: @active-foreground; }
+element normal.urgent   { text-color: @urgent-foreground; }
+
+element-icon {
+    size: 1.2em;
+    vertical-align: 0.5;
+    text-color: inherit;
+    cursor: inherit;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+    highlight: bold underline;
+    cursor: inherit;
+    horizontal-align: 0;
+}

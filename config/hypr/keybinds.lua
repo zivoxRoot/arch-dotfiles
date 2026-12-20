@@ -2,7 +2,7 @@ local mainMod     = "SUPER" -- Sets "Windows" key as main modifier
 
 local terminal    = "footclient"
 local fileManager = "dolphin"
-local appMenu     = "pkill rofi || rofi rofi -show drun -i -matching fuzzy"
+local appMenu     = "pkill rofi || rofi -show drun -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy"
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
