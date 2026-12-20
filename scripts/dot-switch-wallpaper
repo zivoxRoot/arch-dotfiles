@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Switch the wallpaper and cache it, and the matugen color theme. Can change the theme light/dark.
+
+Usage: $0 [OPTIONS] TARGET
+
+OPTIONS
+--help | -h: show help menu
+--toggle-theme | -t: toggle between dark/light theme, with no TARGET argument it keeps the same wallpaper
+
+TARGET
+The image to put as a wallpaper
+EOF
+}
+
+TARGET=""
+TOGGLE_THEME=0
+
+CACHE_PATH="$HOME/.local/state/dotfiles"
+CACHED_WALLPAPER="$CACHE_PATH/current-wallpaper.jpg"
+CURRENT_THEME="dark"
+CURRENT_THEME_PATH="$CACHE_PATH/current-theme.txt"
+
+while [[ $# -gt 0 ]]; do
+	case $1 in
+		--help|-h) usage; exit 0 ;;
+		--toggle-theme|-t) TOGGLE_THEME=1; shift ;;
+		-*) die "Unknown option $1, --help for usage" ;;
+		*)
+      [[ $TARGET == "" ]] || die "TARGET set multiple times" && TARGET="$1"
+			shift
+			;;
+	esac
+done
+
+if [[ $TARGET == "" ]]; then
+  if [[ $TOGGLE_THEME -eq 0 ]]; then
+    die "TARGET missing"
+  fi
+  TARGET="$CACHED_WALLPAPER"
+fi
+
+get_current_theme() {
+  if [[ ! -e "$CURRENT_THEME_PATH" ]]; then
+    echo "dark" > "$CURRENT_THEME_PATH"
+    info "Current theme cached file doesn't exist, creating it'"
+  fi
+
+  CURRENT_THEME=$(cat "$CURRENT_THEME_PATH")
+}
+
+toggle_theme() {
+  if [[ "$CURRENT_THEME" == "dark" ]]; then
+    CURRENT_THEME="light"
+  else
+    CURRENT_THEME="dark"
+  fi
+  echo "$CURRENT_THEME" > "$CURRENT_THEME_PATH"
+}
+
+mkdir -p "$CACHE_PATH"
+
+main() {
+  get_current_theme
+  if [[ $TOGGLE_THEME -eq 1 ]]; then
+    toggle_theme
+  fi
+  awww img --transition-type random "$TARGET"
+  matugen --mode "$CURRENT_THEME" --type scheme-fruit-salad --source-color-index 0 image "$TARGET"
+  cp "$TARGET" "$CACHED_WALLPAPER"
+  ok "Wallpaper and theme switched"
+}
+
+main
