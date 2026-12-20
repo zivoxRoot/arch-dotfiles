@@ -1,0 +1,114 @@
+#!/usr/bin/env bash
+
+# Launch the main menu with rofi
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+  C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+  C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Launch the main menu with rofi
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+EOF
+}
+
+if [[ ${1-} == "--help" || ${1-} == "-h" ]]; then
+  usage
+  exit 0
+fi
+
+show_options() {
+  if [[ $# -eq 0 ]]; then
+    warn "No option passed to display in rofi"
+    exit 0
+  fi
+  printf '%s\n' "$@" | rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy
+}
+
+MENUS=(
+"System"
+"Appearance"
+"Backups"
+)
+
+menu_system() {
+  local options choice
+  options=(
+  "Wifi"
+  "Bluetooth"
+)
+  choice=$(show_options "${options[@]}")
+
+  case $choice in
+    "Wifi") notify-send "Wifi" ;;
+    "Bluetooth") notify-send "Bluetooth" ;;
+    *) notify-send "Doesn't exist'" ;;
+  esac
+}
+
+menu_appearance() {
+  local options choice
+  options=(
+  "Toggle theme"
+  "Switch wallpaper"
+)
+  choice=$(show_options "${options[@]}")
+
+  case $choice in
+    "Toggle theme") notify-send "Toggle theme" ;;
+    "Switch wallpaper") notify-send "Switch wallpaper" ;;
+    *) notify-send "Doesn't exist'" ;;
+  esac
+}
+
+menu_backup() {
+  local options choice
+  options=(
+  "Backup to PI"
+  "Backup to USB"
+  "Restore from PI"
+  "Restore from USB"
+)
+  choice=$(show_options "${options[@]}")
+
+  case $choice in
+    "Backup to PI") notify-send "Backup to PI" ;;
+    "Backup to USB") notify-send "Backup to USB" ;;
+    "Restore from PI") notify-send "Restore from PI" ;;
+    "Restore from USB") notify-send "Restore from USB" ;;
+    *) notify-send "Doesn't exist'" ;;
+  esac
+}
+
+main() {
+  local choice
+  choice=$(show_options "${MENUS[@]}")
+
+  case $choice in
+    "System") menu_system ;;
+    "Backups") menu_backup ;;
+    "Appearance") menu_appearance ;;
+    *) notify-send "Doesn't exist'" ;;
+  esac
+}
+
+main

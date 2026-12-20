@@ -3,11 +3,13 @@ local mainMod     = "SUPER" -- Sets "Windows" key as main modifier
 local terminal    = "footclient"
 local fileManager = "dolphin"
 local appMenu     = "pkill rofi || rofi -show drun -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy"
+local mainMenu    = "dot-main-menu"
 
 -- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(appMenu))
+hl.bind("ALT + Space", hl.dsp.exec_cmd(mainMenu))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
