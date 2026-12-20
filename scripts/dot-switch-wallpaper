@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
 
+# Switch the wallpaper and cache it, and the matugen color theme. Can change the theme light/dark.
+# 
+# Usage: $0 [OPTIONS] TARGET
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --toggle-theme | -t: toggle between dark/light theme, with no TARGET argument it keeps the same wallpaper
+# 
+# TARGET
+# The image to put as a wallpaper
+
 set -euo pipefail
 
 if [ -t 1 ]; then

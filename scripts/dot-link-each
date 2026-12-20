@@ -1,5 +1,20 @@
 #!/usr/bin/env bash
 
+# Create a symlink for each file and directory in SRC in DEST
+# 
+# Usage: $0 [OPTIONS] SRC DEST
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --dry-run | -d: show what it would do
+# --backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
+# 
+# SRC
+# The folder in which each file and directory will be symlinked to DEST
+# 
+# DEST
+# The directory in which links to files and directories in SRC are created
+
 set -euo pipefail
 shopt -s nullglob dotglob
 
@@ -15,16 +30,22 @@ warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
 die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
 
 usage() {
-	echo -e "Create a symlink for each file and directory in SRC in DEST\n"
-	echo -e "Usage: $0 [OPTIONS] SRC DEST\n"
-	echo "OPTIONS"
-	echo -e "--help | -h: show help menu\n"
-	echo -e "--dry-run | -d: show what it would do\n"
-	echo -e "--backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak\n"
-	echo "SRC"
-	echo -e "The folder in which each file and directory will be symlinked to DEST\n"
-	echo "DEST"
-	echo -e "The directory in which links to files and directories in SRC are created\n"
+  cat <<EOF
+Create a symlink for each file and directory in SRC in DEST
+
+Usage: $0 [OPTIONS] SRC DEST
+
+OPTIONS
+--help | -h: show help menu
+--dry-run | -d: show what it would do
+--backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
+
+SRC
+The folder in which each file and directory will be symlinked to DEST
+
+DEST
+The directory in which links to files and directories in SRC are created
+EOF
 }
 
 SRC=""

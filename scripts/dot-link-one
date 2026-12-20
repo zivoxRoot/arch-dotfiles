@@ -1,5 +1,21 @@
 #!/usr/bin/env bash
 
+# Symlinks a file or directory SRC to DEST. Creates DEST if it doesn't exist
+# 
+# Usage: $0 [OPTIONS] SRC DEST
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --dry-run | -d: show what it would do
+# --backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
+# 
+# SRC
+# The path of the file to symlink to DEST
+# 
+# DEST
+# The directory in which links to SRC are created\n
+# Returns 0 on successful linking, 1 on error, 2 on skipping (file already exists, not in --backup mode), 3 on links already ok
+
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -14,17 +30,23 @@ warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
 die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
 
 usage() {
-	echo -e "Symlinks a file or directory SRC to DEST. Creates DEST if it doesn't exist\n"
-	echo -e "Usage: $0 [OPTIONS] SRC DEST\n"
-	echo "OPTIONS"
-	echo "--help | -h: show help menu"
-	echo "--dry-run | -d: show what it would do"
-	echo -e "--backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak\n"
-	echo "SRC"
-	echo -e "The path of the file to symlink to DEST\n"
-	echo "DEST"
-	echo -e "The directory in which links to SRC are created\n"
-	echo "Returns 0 on successful linking, 1 on error, 2 on skipping (file already exists, not in --backup mode), 3 on links already ok"
+  cat <<EOF
+Symlinks a file or directory SRC to DEST. Creates DEST if it doesn't exist
+
+Usage: $0 [OPTIONS] SRC DEST
+
+OPTIONS
+--help | -h: show help menu
+--dry-run | -d: show what it would do
+--backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
+
+SRC
+The path of the file to symlink to DEST
+
+DEST
+The directory in which links to SRC are created\n
+Returns 0 on successful linking, 1 on error, 2 on skipping (file already exists, not in --backup mode), 3 on links already ok
+EOF
 }
 
 DRY_RUN=0
