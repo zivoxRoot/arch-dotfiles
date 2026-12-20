@@ -82,7 +82,7 @@ main() {
   fi
   awww img --transition-type random "$TARGET"
   matugen --mode "$CURRENT_THEME" --type scheme-fruit-salad --source-color-index 0 image "$TARGET"
-  cp "$TARGET" "$CACHED_WALLPAPER"
+  [[ ! "$TARGET" == "$CACHED_WALLPAPER" ]] && cp "$TARGET" "$CACHED_WALLPAPER"
   ok "Wallpaper and theme switched"
 }
 
