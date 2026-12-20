@@ -74,7 +74,7 @@ menu_appearance() {
   choice=$(show_options "${options[@]}")
 
   case $choice in
-    "Toggle theme") notify-send "Toggle theme" ;;
+    "Toggle theme") dot-switch-wallpaper --toggle-theme ;;
     "Switch wallpaper") footclient --class=wallpaper-selector -E sh -c 'dot-wallpaper-selector' ;;
     *) notify-send "Doesn't exist" ;;
   esac
