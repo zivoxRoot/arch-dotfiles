@@ -10,7 +10,7 @@ set -euo pipefail
 TARGET="$HOME/.gitconfig"
 
 # ~/.gitconfig already exists, skip
-[[ -e "$TARGET" ]] && { warn "~/.gitconfig already exists, exiting the script"; exit 0; }
+[[ -e "$TARGET" ]] && { info "~/.gitconfig already exists, exiting"; exit 0; }
 
 read -p "Enter your git username: " username
 read -p "Enter your git email: " email

@@ -12,7 +12,7 @@ KEY_PATH="$HOME/.ssh/id_ed25519"
 EMAIL=""
 
 # SSH key already exists, exit
-[[ -e "$KEY_PATH" ]] && { warn "SSH key already exists at $KEY_PATH, exiting script"; exit 0; }
+[[ -e "$KEY_PATH" ]] && { info "SSH key already exists at $KEY_PATH, exiting"; exit 0; }
 
 # ~/.gitconfig doesn't exist, exit
 [[ -e "$CONFIG" ]] || { warn "~/.gitconfig doesn't exist, you must first create it with your git credentials, exiting the script"; exit 0; }

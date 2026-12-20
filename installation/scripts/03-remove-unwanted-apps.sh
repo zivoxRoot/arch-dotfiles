@@ -11,7 +11,7 @@ programs=(dolphin kitty)
 
 for p in "${programs[@]}"; do
 	if ! command -v "$p" >/dev/null 2>&1; then
-		warn "Program $p not installed, skipping"
+		info "Program $p not installed, skipping"
 		continue
 	fi
 	if sudo pacman -Rns "$p"; then
