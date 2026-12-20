@@ -11,6 +11,9 @@ rofi
 matugen
 awww
 wl-clipboard
+iwd
+impala
+bluetui
 
 # Development
 tmux
