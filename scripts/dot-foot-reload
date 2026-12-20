@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Reloads all window of the foot terminal
+Usage: $0 [OPTIONS]
+OPTIONS
+--help | -h: show help menu
+--print | -p: print the generated sequence for foot, doesn't theme it
+EOF
+}
+
+THEME="dark"
+THEME_PATH="$HOME/.local/state/dotfiles/current-theme.txt"
+COLORS_PATH="$HOME/.local/state/dotfiles/foot-colors.ini"
+
+get_theme() {
+  if [[ ! -e "$THEME_PATH" ]]; then
+    echo "dark" > "$THEME_PATH"
+    info "Current theme cached file doesn't exist, creating it'"
+  fi
+
+  THEME=$(cat "$THEME_PATH")
+}
+
+build_seq() {
+  awk -v theme="$THEME" -F= '
+  /^\[/ { sec=$0; next }
+  sec=="[colors-" theme "]" {
+    k=$1; v=$2; sub(/ .*/, "", v)
+    if      (k=="background") printf "\033]11;#%s\033\\", v
+    else if (k=="foreground") printf "\033]10;#%s\033\\", v
+    else if (k ~ /^regular[0-7]$/) printf "\033]4;%d;#%s\033\\", substr(k,8), v
+    else if (k ~ /^bright[0-7]$/)  printf "\033]4;%d;#%s\033\\", substr(k,7)+8, v
+  }' "$COLORS_PATH"
+}
+
+if [[ $# -gt 0 ]]; then
+  if [[ "$1" == "--help" || "$1" == "-h" ]]; then
+    usage
+    exit 0
+  elif [[ "$1" == "--print" || "$1" == "-p" ]]; then
+    get_theme
+    build_seq
+    exit 0
+  fi
+  die "Unknown option $1, --help for usage"
+fi
+
+main() {
+  get_theme
+  local seq=$(build_seq)
+  [[ -n "$seq" ]] || die "No color found for theme '$THEME' in $COLORS_PATH"
+
+  for pts in /dev/pts/[0-9]*; do
+    [ -w "$pts" ] && { printf '%s' "$seq" > "$pts" 2>/dev/null || true; }
+  done
+  ok "Foot configuration reloaded"
+}
+
+main

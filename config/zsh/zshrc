@@ -98,6 +98,11 @@ mkcd() {
 export EDITOR=nvim
 export PATH="$HOME/.local/bin:$PATH"
 
+# Automatically theme new foot window
+if [[ $TERM == foot* && -t 1 ]]; then
+  dot-foot-reload --print
+fi
+
 # Tools
 source <(fzf --zsh)
 eval "$(zoxide init --cmd cd zsh)"
