@@ -47,3 +47,11 @@ hl.window_rule({
   float = 1,
   center = 1,
 })
+
+-- Float bluetooth bluetui foot terminal
+hl.window_rule({
+  name = "bluetooth-bluetui-float",
+  match = { class = "bluetooth-bluetui" },
+  float = 1,
+  center = 1,
+})

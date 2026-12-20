@@ -60,7 +60,7 @@ menu_system() {
 
   case $choice in
     "Wifi") dot-wifi-manage ;;
-    "Bluetooth") notify-send "Bluetooth" ;;
+    "Bluetooth") dot-bluetooth-manage ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }
