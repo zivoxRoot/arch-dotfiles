@@ -95,7 +95,7 @@ main() {
 
 	echo
 	if [[ FAILURES -eq 0 ]]; then
-		ok "Installation finished"
+		ok "Installation finished, if it is your first installation please reboot"
 	else
 		warn "Installation finished, $FAILURES scripts failed"
 	fi

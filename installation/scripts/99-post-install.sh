@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+
+# Show post-install message
+
+set -euo pipefail
+
+SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+. "$SCRIPTS_ROOT/common.sh"
+
+FIRST_INSTALL=1
+FIRST_INSTALL_FILE="$HOME/.local/state/dotfiles/not-first-install.txt"
+TARGET="$HOME/POST-INSTALL.md"
+
+[[ -e "$FIRST_INSTALL_FILE" ]] && exit 0
+
+cat <<'EOF' > "$TARGET"
+# Post install
+
+Here are the next steps for you to have your setup completed
+
+## How to use
+
+> `mainmod` is your windows key (generally between ctrl and alt)
+
+- Open apps using `mainmod + space`
+- Open the *main menu* using `alt + space`
+- A lot of keyboard shortcuts are already there for you:
+  - `mainmod + w` for wifi
+  - `mainmod + b` for bluetooth
+  - `mainmod + ,` to see all keyboard shortcuts
+
+## Next steps
+
+### Connect to your wifi and your bluetooth devices
+
+### Connect to your accounts on
+- Telegram
+- In zen browser to your favorite websites
+
+### Restore your files from USB
+- Open the main menu and launch **Backup > Restore from USB** or **Backup > Restore from PI**
+
+### Sync laptop with phone
+- Open `syncthing`'s web UI on laptop (localhost:8384)
+
+### Register your fingerprints for sudo and login
+- Open the main menu and launch **Register fingerprint**
+EOF
+
+info "Wrote post install guide at $TARGET"
+
+touch "$FIRST_INSTALL_FILE"
