@@ -16,6 +16,7 @@ impala
 bluetui
 libnotify
 dunst
+brightnessctl
 
 # Development
 tmux
