@@ -38,7 +38,7 @@ fi
 
 WALLPAPERS_PATH="$HOME/Pictures/Wallpapers"
 
-if [[ ! -e "$WALLPAPERS_PATH" ]] && die "Wallpaper path doesn't exist: $WALLPAPERS_PATH'"
+[[ ! -e "$WALLPAPERS_PATH" ]] && die "Wallpaper path doesn't exist: $WALLPAPERS_PATH'"
 
 TARGET=$(find "$WALLPAPERS_PATH" -type f | fzf --preview 'chafa -f sixel -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}')
 ok "Got wallpaper $TARGET"
