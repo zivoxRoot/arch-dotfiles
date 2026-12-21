@@ -49,6 +49,7 @@ if [[ "$MUTED" == "true" ]]; then
 fi
 
 dunstify \
+  -a osd \
   -h int:value:"$VOLUME" \
   -h string:x-dunst-stack-tag:volume \
   -i "$ICON" \

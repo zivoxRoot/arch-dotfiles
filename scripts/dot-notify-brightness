@@ -43,6 +43,7 @@ MESSAGE="Brightness $BRIGHTNESS%"
 ICON="display-brightness-symbolic"
 
 dunstify \
+  -a osd \
   -h int:value:"$BRIGHTNESS" \
   -h string:x-dunst-stack-tag:brightness \
   -i "$ICON" \
