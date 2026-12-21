@@ -13,3 +13,8 @@ post_hook = "pkill -SIGUSR1 nvim"
 [templates.rofi]
 input_path = "./templates/rofi-colors.rasi"
 output_path = "~/.local/state/dotfiles/rofi-colors.rasi"
+
+[templates.dunst]
+input_path = "./templates/dunstrc-colors"
+output_path = "~/.config/dunst/dunstrc"
+post_hook = "dunsctl reload"

@@ -1,0 +1,82 @@
+[global]
+    follow = keyboard
+
+    width = 400
+    height = (0, 400)
+    origin = top-center
+    offset = (10, 0)
+
+    notification_limit = 5
+
+    progress_bar = true
+    progress_bar_height = 10
+    progress_bar_frame_width = 1
+    progress_bar_min_width = 150
+    progress_bar_max_width = 300
+    progress_bar_corner_radius = 0
+    progress_bar_corners = all
+
+    icon_corner_radius = 0
+    icon_corners = all
+
+    indicate_hidden = yes
+    frame_width = 1
+    sort = yes
+
+    idle_threshold = 120
+    font = CaskaydiaCove Nerd Font Mono 11
+    markup = full
+    show_age_threshold = 60
+    ellipsize = middle
+
+    ignore_newline = no
+    stack_duplicates = true
+    show_indicators = yes
+    enable_posix_regex = true
+    enable_recursive_icon_lookup = true
+    icon_theme = Adwaita
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 128
+    icon_path = /usr/share/icons/gnome/16x16/status/:/usr/share/icons/gnome/16x16/devices/
+
+    # History
+    sticky_history = yes
+    history_length = 100
+    dmenu = /usr/bin/rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -p "Actions: "
+    browser = /usr/bin/xdg-open
+
+    # Mouse
+    mouse_left_click = do_action, close_current
+    mouse_middle_click = context
+    mouse_right_click = close_current
+
+    frame_color = "{{colors.primary.default.hex}}"
+    highlight = "{{colors.primary.default.hex}}"
+    separator_color= "{{colors.outline.default.hex}}"
+
+[experimental]
+    pause_on_mouse_over = true
+
+[urgency_low]
+    background = "{{colors.surface.default.hex}}"
+    foreground = "{{colors.on_surface.default.hex}}"
+    highlight = "{{colors.primary_container.default.hex}}"
+    timeout = 2
+    default_icon = dialog-information
+
+[urgency_normal]
+    background = "{{colors.surface.default.hex}}"
+    foreground = "{{colors.on_surface.default.hex}}"
+    highlight = "{{colors.primary_container.default.hex}}"
+    timeout = 2
+    override_pause_level = 30
+    default_icon = dialog-information
+
+[urgency_critical]
+    background = "{{colors.surface.default.hex}}"
+    foreground = "{{colors.on_surface.default.hex}}"
+    highlight = "{{colors.error.default.hex}}"
+    timeout = 0
+    override_pause_level = 60
+    default_icon = dialog-warning
