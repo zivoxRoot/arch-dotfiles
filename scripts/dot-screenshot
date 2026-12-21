@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+
+# Take a screenshot
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --select | -s: first select a part of the screen to screenshot (defaults to fullscreen screenshot)
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Take a screenshot
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+--select | -s: first select a part of the screen to screenshot (defaults to fullscreen screenshot)
+--notify | -n: send a notification on screenshot
+EOF
+}
+
+SELECT=0
+NOTIFY=0
+TARGET_DIRECTORY="$HOME/Pictures/Screenshots/"
+DIMENSIONS=""
+TARGET="$TARGET_DIRECTORY/$(date +'%F_%H-%M-%S').png"
+
+mkdir -p "$TARGET_DIRECTORY"
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0; ;;
+    --select|-s) SELECT=1; shift ;;
+    --notify|-n) NOTIFY=1; shift ;;
+    *) die "Unknown option $1, --help for usage" ;;
+  esac
+done
+
+get_dimensions() {
+    info "Starting selection with slurp"
+    DIMENSIONS=$(slurp 2>/dev/null) || { dunstify "Screenshot" "Selection aborted"; die "Slurp selection cancelled"; }
+    info "Slurp selection successful"
+}
+
+main() {
+  info "Starting screenshot"
+
+  if [[ $SELECT -eq 1 ]]; then
+    get_dimensions
+    grim -g "$DIMENSIONS" "$TARGET"
+  else
+    grim "$TARGET"
+  fi
+
+  ok "Screenshot taken"
+  dunstify -A "edit,Edit" -A "open,Open image" "Screenshot taken $TARGET"
+}
+
+main

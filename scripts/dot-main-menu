@@ -46,6 +46,7 @@ show_options() {
 
 MENUS=(
 "System"
+"Screen capture"
 "Appearance"
 "Backups"
 )
@@ -99,12 +100,30 @@ menu_backup() {
   esac
 }
 
+menu_screen_capture() {
+  local options choice
+  options=(
+  "Fullscreen screenshot"
+  "Selection screenshot"
+  "Screen recording"
+)
+  choice=$(show_options "${options[@]}")
+
+  case $choice in
+    "Fullscreen screenshot") dot-screenshot ;;
+    "Selection screenshot") dot-screenshot --select ;;
+    "Screen recording") notify-send "Screen recording" ;;
+    *) notify-send "Doesn't exist" ;;
+  esac
+}
+
 main() {
   local choice
   choice=$(show_options "${MENUS[@]}")
 
   case $choice in
     "System") menu_system ;;
+    "Screen capture") menu_screen_capture ;;
     "Backups") menu_backup ;;
     "Appearance") menu_appearance ;;
     *) notify-send "Doesn't exist'" ;;

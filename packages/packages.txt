@@ -36,6 +36,8 @@ gcc
 
 # Various programs
 rsync
+grim
+slurp
 
 # Sound
 pipewire
