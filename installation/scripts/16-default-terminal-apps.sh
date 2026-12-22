@@ -15,6 +15,7 @@ apps=(
 "hyprmon|Monitors|video-display"
 "dot-usb-flasher|USB flasher|drive-removable-media-usb"
 "lazydocker|Docker|docker"
+"htop|Ressources|htop"
 )
 
 main() {
