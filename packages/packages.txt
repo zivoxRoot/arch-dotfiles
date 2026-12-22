@@ -58,6 +58,8 @@ rmpc
 caligula
 lazydocker
 htop
+jq
+yq
 
 # Background
 tlp
