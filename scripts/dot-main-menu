@@ -56,14 +56,20 @@ MENUS=(
 menu_system() {
   local options choice
   options=(
-  "Wifi"
-  "Bluetooth"
+  "Lock"
+  "Reboot"
+  "Shutdown"
+  "Logout"
+  "Suspend"
 )
   choice=$(show_options "${options[@]}")
 
   case $choice in
-    "Wifi") dot-wifi-manage ;;
-    "Bluetooth") dot-bluetooth-manage ;;
+    "Lock") hyprlock ;;
+    "Reboot") systemctl reboot ;;
+    "Shutdown") systemctl poweroff ;;
+    "Logout") hyprctl dispatch exit ;;
+    "Suspend") systemctl suspend ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }
