@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+
+# Do a reverse search on an image on yandex by default
+# 
+# Usage: $0 [OPTIONS] TARGET
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --google | -g: use google search
+#
+# TARGET
+# The path to the image to search
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+  C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+  C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Do a reverse search on an image on yandex by default
+
+Usage: $0 [OPTIONS] TARGET
+
+OPTIONS
+--help | -h: show help menu
+--google | -g: use google search
+
+TARGET
+The path to the image to search
+EOF
+}
+
+TARGET=""
+GOOGLE=0
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --google|-g) GOOGLE=1; shift ;;
+    -*) die "Unknown option $1, --help for usage" ;;
+    *) [[ $TARGET == "" ]] || die "TARGET set multiple times" && TARGET="$1"; shift ;;
+  esac
+done
+
+[[ -f "$TARGET" ]] || die "No such file: '$TARGET'"
+
+yandex_search() {
+  RESPONSE=$(curl -sS --fail \
+    -F "upfile=@${TARGET}" \
+    --url-query 'rpt=imageview' \
+    --url-query 'format=json' \
+    --url-query 'request={"blocks":[{"block":"b-page_type_search-by-image__link"}]}' \
+    'https://yandex.com/images/search') || die "Upload failed"
+
+  QUERY=$(jq -r '.blocks[0].params
+    | select(.cbirId and .originalImageUrl)
+    | "rpt=imageview&cbir_id=\(.cbirId | @uri)&url=\(.originalImageUrl | @uri)"' \
+    <<<"$RESPONSE" 2>/dev/null) || QUERY=""
+
+  if [[ -n "$QUERY" ]]; then
+    info "Opening Yandex result"
+    xdg-open "https://yandex.com/images/search?${QUERY}"
+    dunstify "Circle to Search" "Opening result in browser"
+  else
+    warn "Yandex couldn't respond'"
+    dunstify "Circle to Search" "No result URL (captcha?)"
+    die "Unexpected response: ${RESPONSE:0:300}"
+  fi
+}
+
+google_search() {
+  MIME=$(file --mime-type -b "$TARGET")
+  PAGE=$(mktemp --suffix=.html)
+
+  {
+    cat <<'EOF'
+<form method="post" enctype="multipart/form-data" action="https://lens.google.com/v3/upload">
+<input type="file" name="encoded_image">
+</form>
+<script>
+EOF
+    printf 'const mime = "%s", data = "' "$MIME"
+    base64 -w0 "$TARGET"
+    cat <<'EOF'
+";
+const bytes = Uint8Array.from(atob(data), c => c.charCodeAt(0));
+const files = new DataTransfer();
+files.items.add(new File([bytes], "image", { type: mime }));
+document.querySelector("input").files = files.files;
+document.querySelector("form").submit();
+</script>
+EOF
+  } > "$PAGE"
+
+  info "Opening $PAGE"
+  dunstify "Circle to Search" "Opening result in browser"
+  xdg-open "$PAGE"
+}
+
+main() {
+  if [[ $GOOGLE -eq 1 ]]; then
+    info "Performing reverse search with Google"
+    google_search
+  else
+    info "Performing reverse search with Yandex"
+    yandex_search
+  fi
+}
+
+main

@@ -69,12 +69,13 @@ main() {
   fi
 
   ok "Screenshot taken"
-  choice=$(dunstify -A "edit,Edit" -A "open,Open image" -A "copy,Copy" "Screenshot taken $TARGET")
+  choice=$(dunstify -A "edit,Edit" -A "open,Open image" -A "copy,Copy" -A "search,Reverse search" "Screenshot taken $TARGET")
 
   case $choice in
     edit) satty --filename "$TARGET" --output-filename "$SATTY_TARGET" --init-tool brush --copy-command wl-copy ;;
     open) imv "$TARGET" ;;
     copy) wl-copy < "$TARGET" ;;
+    search) dot-reverse-search "$TARGET" ;;
     *) exit 0 ;;
   esac
 }
