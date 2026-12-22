@@ -6,6 +6,7 @@ imv
 telegram-desktop
 obsidian
 rofi
+satty
 
 # Desktop UI & UX
 matugen

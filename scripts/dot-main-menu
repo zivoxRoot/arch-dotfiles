@@ -112,6 +112,8 @@ menu_screen_capture() {
   "Fullscreen screenshot"
   "Selection screenshot"
   "Screen recording"
+  "Open previous screenshot"
+  "Edit previous screenshot"
 )
   choice=$(show_options "${options[@]}")
 
@@ -119,6 +121,8 @@ menu_screen_capture() {
     "Fullscreen screenshot") dot-screenshot ;;
     "Selection screenshot") dot-screenshot --select ;;
     "Screen recording") notify-send "Screen recording" ;;
+    "Open previous screenshot") footclient --class=popup -E dot-manage-previous-screenshot ;;
+    "Edit previous screenshot") footclient --class=popup -E sh -c 'dot-manage-previous-screenshot --edit' ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }

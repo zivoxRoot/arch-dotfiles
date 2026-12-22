@@ -39,6 +39,7 @@ NOTIFY=0
 TARGET_DIRECTORY="$HOME/Pictures/Screenshots/"
 DIMENSIONS=""
 TARGET="$TARGET_DIRECTORY/$(date +'%F_%H-%M-%S').png"
+SATTY_TARGET="$TARGET_DIRECTORY/edited_$(date +'%F_%H-%M-%S').png"
 
 mkdir -p "$TARGET_DIRECTORY"
 
@@ -68,7 +69,14 @@ main() {
   fi
 
   ok "Screenshot taken"
-  dunstify -A "edit,Edit" -A "open,Open image" "Screenshot taken $TARGET"
+  choice=$(dunstify -A "edit,Edit" -A "open,Open image" -A "copy,Copy" "Screenshot taken $TARGET")
+
+  case $choice in
+    edit) satty --filename "$TARGET" --output-filename "$SATTY_TARGET" --init-tool brush --copy-command wl-copy ;;
+    open) imv "$TARGET" ;;
+    copy) wl-copy < "$TARGET" ;;
+    *) exit 0 ;;
+  esac
 }
 
 main

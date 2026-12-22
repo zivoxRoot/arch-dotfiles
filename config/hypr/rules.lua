@@ -47,3 +47,20 @@ hl.window_rule({
   float = 1,
   center = 1,
 })
+
+-- Float satty
+hl.window_rule({
+  name = "float-satty",
+  match = { class = "com.gabm.satty" },
+  float = 1,
+  center = 1,
+  size = { "monitor_w * 0.7", "monitor_h * 0.7" },
+})
+
+-- Float imv
+hl.window_rule({
+  name = "float-imv",
+  match = { class = "imv" },
+  float = 1,
+  center = 1,
+})
