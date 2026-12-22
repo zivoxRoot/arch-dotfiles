@@ -136,6 +136,7 @@ menu_packages() {
   case $choice in
     "Install package") footclient --class=popup -E sh -c 'dot-manage-package' ;;
     "Remove package") footclient --class=popup -E sh -c 'dot-manage-package --remove' ;;
+    "Update all packages") paru -Syu --noconfirm ;;
     "Add custom terminal app") footclient --class=popup -E sh -c "dot-manage-terminal-app --tui" ;;
     "Remove custom terminal app")  footclient --class=popup -E sh -c "dot-manage-terminal-app --remove --tui" ;;
     *) notify-send "Doesn't exist" ;;
