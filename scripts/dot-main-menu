@@ -47,8 +47,9 @@ show_options() {
 MENUS=(
 "System"
 "Screen capture"
-"Appearance"
 "Backups"
+"Appearance"
+"Packages"
 )
 
 menu_system() {
@@ -117,6 +118,25 @@ menu_screen_capture() {
   esac
 }
 
+menu_packages() {
+  local options choice
+  options=(
+  "Install package"
+  "Remove package"
+  "Add custom terminal app"
+  "Remove custom terminal app"
+)
+  choice=$(show_options "${options[@]}")
+
+  case $choice in
+    "Install package") dot-screenshot ;;
+    "Remove package") dot-screenshot --select ;;
+    "Add custom terminal app") footclient --class=popup -E sh -c "dot-manage-terminal-app --tui" ;;
+    "Remove custom terminal app")  footclient --class=popup -E sh -c "dot-manage-terminal-app --remove --tui" ;;
+    *) notify-send "Doesn't exist" ;;
+  esac
+}
+
 main() {
   local choice
   choice=$(show_options "${MENUS[@]}")
@@ -126,6 +146,7 @@ main() {
     "Screen capture") menu_screen_capture ;;
     "Backups") menu_backup ;;
     "Appearance") menu_appearance ;;
+    "Packages") menu_packages ;;
     *) notify-send "Doesn't exist'" ;;
   esac
 }
