@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+
+# Install or uninstall packages through a custom TUI
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --remove | -r: remove package
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Install or uninstall packages through a custom TUI
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+--remove | -r: remove package
+EOF
+}
+
+REMOVE=0
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --remove|-r) REMOVE=1; shift ;;
+    *) die "Unknown option $1, --help for usage" ;;
+  esac
+done
+
+main() {
+  if [[ $REMOVE -eq 1 ]]; then
+    fzf_args=(
+    --multi
+    --preview 'paru -Qi {1}'
+    --preview-label='alt-p: toggle description, tab: multi-select'
+    --preview-label-pos='bottom'
+    --preview-window 'down:65%:wrap'
+    --bind 'alt-p:toggle-preview'
+    --color 'pointer:red,marker:red'
+  )
+
+    pkg_names=$(paru -Qqe | fzf "${fzf_args[@]}")
+
+    if [[ -n "$pkg_names" ]]; then
+      echo "$pkg_names" | tr '\n' ' ' | xargs sudo pacman -Rns --noconfirm
+      dunstify "Packages" "Successfully removed $pkg_names"
+    fi
+  else
+    fzf_args=(
+    --multi
+    --preview 'paru -Siia {1}'
+    --preview-label='alt-p: toggle description, alt-b/B: toggle PKGBUILD, tab: multi-select'
+    --preview-label-pos='bottom'
+    --preview-window 'down:65%:wrap'
+    --bind 'alt-p:toggle-preview'
+    --bind 'alt-b:change-preview:paru -Gpa {1} | tail -n +5'
+    --bind 'alt-B:change-preview:paru -Siia {1}'
+    --color 'pointer:green,marker:green'
+  )
+
+    pkg_names=$(paru -Slq | fzf "${fzf_args[@]}")
+
+    if [[ -n "$pkg_names" ]]; then
+      echo "$pkg_names" | tr '\n' ' ' | xargs paru -S --noconfirm
+      dunstify "Packages" "Successfully installed $pkg_names"
+    fi
+  fi
+}
+
+main
