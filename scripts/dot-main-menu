@@ -121,8 +121,8 @@ menu_screen_capture() {
     "Fullscreen screenshot") dot-screenshot ;;
     "Selection screenshot") dot-screenshot --select ;;
     "Screen recording") notify-send "Screen recording" ;;
-    "Open previous screenshot") footclient --class=popup -E dot-manage-previous-screenshot ;;
-    "Edit previous screenshot") footclient --class=popup -E sh -c 'dot-manage-previous-screenshot --edit' ;;
+    "Open previous screenshot") footclient --class=popup -E sh -c 'dot-fzf-picker $HOME/Pictures/Screenshots imv' ;;
+    "Edit previous screenshot") footclient --class=popup -E sh -c 'dot-fzf-picker $HOME/Pictures/Screenshots satty --output-filename "$HOME/Pictures/Screenshots/edited_$(date +'%F_%H-%M-%S').png" --init-tool brush --copy-command wl-copy --filename' ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }

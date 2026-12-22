@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+
+# Opens fzf to choose from a list of images/videos, then run COMMAND on it
+# 
+# Usage: $0 [OPTIONS] TARGET COMMAND
+# 
+# OPTIONS
+# --help | -h: show help menu
+#
+# TARGET
+# The folder from which to show the images/videos
+#
+# COMMAND
+# The command to run on the selected item. All arguments after TARGET are part of COMMAND
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Opens fzf to choose from a list of images/videos, then run COMMAND on it
+
+Usage: $0 [OPTIONS] TARGET COMMAND
+
+OPTIONS
+--help | -h: show help menu
+
+TARGET
+The folder from which to show the images/videos
+
+COMMAND
+The command to run on the selected item. All arguments after TARGET are part of COMMAND
+EOF
+}
+
+TARGET=""
+COMMAND=""
+
+[[ ${1:-} == "--help" || ${1:-} == "-h" ]] && usage && exit 0
+
+[[ $# -lt 2 ]] && die "Expect TARGET and COMMAND, --help for usage"
+
+TARGET="$1"
+shift
+COMMAND=("$@")
+
+CHOICE=$(find "$TARGET" -type f | fzf --preview 'chafa -f sixel -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}')
+
+setsid -f "${COMMAND[@]}" "$CHOICE" </dev/null >/dev/null 2>&1
