@@ -112,6 +112,9 @@ menu_screen_capture() {
   "Fullscreen screenshot"
   "Selection screenshot"
   "Screen recording"
+  "Selection recording"
+  "Screen recording (with sound)"
+  "Selection recording (with sound)"
   "Color picker"
   "Open previous screenshot"
   "Edit previous screenshot"
@@ -122,7 +125,10 @@ menu_screen_capture() {
   case $choice in
     "Fullscreen screenshot") dot-screenshot ;;
     "Selection screenshot") dot-screenshot --select ;;
-    "Screen recording") notify-send "Screen recording" ;;
+    "Screen recording") dot-screen-record --notify ;;
+    "Selection recording") dot-screen-record --notify --select ;;
+    "Screen recording (with sound)") dot-screen-record --notify --sound ;;
+    "Selection recording (with sound)") dot-screen-record --notify --select --sound ;;
     "Color picker") c=$(hyprpicker --format hex) && wl-copy "$c" && dunstify "Color picker" "Copied $c to clipbaord" ;;
     "Open previous screenshot") footclient --class=popup -E sh -c 'dot-fzf-picker $HOME/Pictures/Screenshots imv' ;;
     "Edit previous screenshot") footclient --class=popup -E sh -c 'dot-fzf-picker $HOME/Pictures/Screenshots satty --output-filename "$HOME/Pictures/Screenshots/edited_$(date +'%F_%H-%M-%S').png" --init-tool brush --copy-command wl-copy --filename' ;;

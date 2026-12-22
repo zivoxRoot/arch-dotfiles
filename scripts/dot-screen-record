@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+
+# Record the screen
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --select | -s: first select a part of the screen to record (defaults to fullscreen recording)
+# --notify | -n: send a notification on recording started/stopped
+# --sound | -s: records with the sound
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Record the screen
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+--select | -s: first select a part of the screen to record (defaults to fullscreen recording)
+--notify | -n: send a notification on recording started/stopped
+EOF
+}
+
+SELECT=0
+NOTIFY=0
+SOUND=0
+DIMENSIONS=""
+
+TARGET_DIRECTORY="$HOME/Videos/Recordings"
+STATE_DIRECTORY="$HOME/.local/state"
+
+TARGET="$TARGET_DIRECTORY/$(date +'%F_%H-%M-%S').mkv"
+PID_FILE="$STATE_DIRECTORY/wf-recorder.pid"
+
+mkdir -p "$STATE_DIRECTORY" "$TARGET_DIRECTORY"
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0; ;;
+    --select|-s) SELECT=1; shift ;;
+    --notify|-n) NOTIFY=1; shift ;;
+    --sound|-s) SOUND=1; shift ;;
+    *) die "Unknown option $1, --help for usage" ;;
+  esac
+done
+
+get_dimensions() {
+  info "Starting selection with slurp"
+  DIMENSIONS=$(slurp 2>/dev/null) || { dunstify "Screenshot" "Selection aborted"; die "Slurp selection cancelled"; }
+  info "Slurp selection successful"
+}
+
+is_recording_on() {
+  [[ -f "$PID_FILE" ]] || return 1
+  { read -r PID; read -r TARGET; } < "$PID_FILE"
+  if [[ "$(ps -o comm= -p "$PID" 2>/dev/null)" == "wf-recorder" ]]; then
+    return 0
+  fi
+  rm -f "$PID_FILE"
+  return 1
+}
+
+stop_recording() {
+  is_recording_on || return 0
+  info "Stopping recording"
+
+  kill -INT "$PID"
+  while kill -0 "$PID" 2>/dev/null; do sleep 0.1; done
+  rm -f "$PID_FILE"
+
+  ok "Saved $TARGET"
+
+  if [[ $NOTIFY -eq 1 ]]; then
+    choice=$(dunstify -A "open,Open recording" "Screen recording" "Finished recording: $TARGET")
+    if [[ $choice == "open" ]]; then mpv "$TARGET"; fi
+  fi
+}
+
+start_recording() {
+  local args
+  args=(-f "$TARGET")
+  if [[ $SELECT -eq 1 ]]; then
+    get_dimensions
+    args+=(-g "$DIMENSIONS")
+  fi
+  if [[ $SOUND -eq 1 ]]; then args+=(--audio); fi
+
+  setsid wf-recorder "${args[@]}" </dev/null >/dev/null 2>&1 &
+  PID=$!
+
+  sleep 0.5
+
+  kill -0 "$PID" 2>/dev/null || die "wf-recorder failed to start"
+  printf '%s\n%s\n' "$PID" "$TARGET" > "$PID_FILE"
+  ok "Recording started (PID $PID)"
+
+  if [[ $NOTIFY -eq 1 ]]; then
+    choice=$(dunstify -A "stop,Stop recording" "Screen recording" "Recording started")
+    if [[ $choice == "stop" ]]; then stop_recording; fi
+  fi
+}
+
+if is_recording_on; then stop_recording; else start_recording; fi

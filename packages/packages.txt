@@ -42,6 +42,7 @@ gcc
 rsync
 grim
 slurp
+wf-recorder
 hyprpicker
 
 # Sound
