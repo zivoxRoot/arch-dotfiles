@@ -10,6 +10,7 @@ APPS_TO_HIDE=(
 	foot.desktop
 	foot-server.desktop
 	htop.desktop
+	hyprmon.desktop
   rmpc.desktop
 	nautilus-autorun-software.desktop
 	nm-applet.desktop
