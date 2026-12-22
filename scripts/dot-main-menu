@@ -72,13 +72,11 @@ menu_appearance() {
   local options choice
   options=(
   "Toggle theme"
-  "Switch wallpaper"
 )
   choice=$(show_options "${options[@]}")
 
   case $choice in
     "Toggle theme") dot-switch-wallpaper --toggle-theme ;;
-    "Switch wallpaper") footclient --class=popup -E sh -c 'dot-wallpaper-selector' ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }
