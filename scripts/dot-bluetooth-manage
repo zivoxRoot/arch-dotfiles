@@ -38,4 +38,4 @@ if [[ $# -gt 0 ]]; then
   fi
 fi
 
-footclient --class=bluetooth-bluetui bluetui
+footclient --class=popup bluetui

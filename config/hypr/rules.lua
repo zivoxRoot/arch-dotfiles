@@ -40,26 +40,10 @@ hl.window_rule({
   workspace = 10,
 })
 
--- Float wifi impala foot terminal
+-- Float terminal apps in popup foot window
 hl.window_rule({
-  name = "wifi-impala-float",
-  match = { class = "wifi-impala" },
-  float = 1,
-  center = 1,
-})
-
--- Float bluetooth bluetui foot terminal
-hl.window_rule({
-  name = "bluetooth-bluetui-float",
-  match = { class = "bluetooth-bluetui" },
-  float = 1,
-  center = 1,
-})
-
--- Float wallpaper selector foot terminal
-hl.window_rule({
-  name = "wallpaper-selector-float",
-  match = { class = "wallpaper-selector" },
+  name = "float-apps",
+  match = { class = "popup" },
   float = 1,
   center = 1,
 })
