@@ -45,6 +45,7 @@ show_options() {
 }
 
 MENUS=(
+"Apps"
 "System"
 "Screen capture"
 "Backups"
@@ -142,6 +143,7 @@ main() {
   choice=$(show_options "${MENUS[@]}")
 
   case $choice in
+    "Apps") pkill rofi || rofi -show drun -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy ;;
     "System") menu_system ;;
     "Screen capture") menu_screen_capture ;;
     "Backups") menu_backup ;;
