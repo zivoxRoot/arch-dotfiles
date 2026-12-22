@@ -8,8 +8,7 @@ SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 set -euo pipefail
 
 if [[ $(systemctl is-active docker.service) == "active" ]]; then
-  info "Docker already running, exiting"
-  exit 0
+  info "Docker already running"
 else
   sudo systemctl enable --now docker.service
   info "Started docker service"
