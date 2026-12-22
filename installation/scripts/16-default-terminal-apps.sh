@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+# Create default terminal apps
+
+set -euo pipefail
+
+SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+. "$SCRIPTS_ROOT/common.sh"
+
+apps=(
+"impala|Wi-Fi|network-wireless"
+"bluetui|Bluetooth|bluetooth"
+"dot-wallpaper-selector|Wallpapers|preferences-desktop-wallpaper"
+"yazi|Yazi|yazi"
+"hyprmon|Monitors|video-display"
+"dot-usb-flasher|USB flasher|drive-removable-media-usb"
+"lazydocker|Docker|docker"
+)
+
+main() {
+  local entry program name icon
+  for entry in "${apps[@]}"; do
+    IFS='|' read -r program name icon <<< "$entry"
+    info "Creating terminal app $name if it doesn't exist"
+    dot-manage-terminal-app --name "$name" --icon "$icon" "$program" || warn "Could not create $name"
+  done
+
+  echo
+  ok "Terminal apps are created"
+}
+
+main
