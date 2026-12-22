@@ -64,3 +64,12 @@ hl.window_rule({
   float = 1,
   center = 1,
 })
+
+-- Float mpv
+hl.window_rule({
+  name = "float-imv",
+  match = { class = "mpv" },
+  float = 1,
+  center = 1,
+  size = { "monitor_w * 0.7", "monitor_h * 0.7" },
+})
