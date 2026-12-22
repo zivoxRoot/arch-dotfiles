@@ -114,6 +114,7 @@ menu_screen_capture() {
   "Screen recording"
   "Open previous screenshot"
   "Edit previous screenshot"
+  "Reverse search previous screenshot"
 )
   choice=$(show_options "${options[@]}")
 
@@ -123,6 +124,7 @@ menu_screen_capture() {
     "Screen recording") notify-send "Screen recording" ;;
     "Open previous screenshot") footclient --class=popup -E sh -c 'dot-fzf-picker $HOME/Pictures/Screenshots imv' ;;
     "Edit previous screenshot") footclient --class=popup -E sh -c 'dot-fzf-picker $HOME/Pictures/Screenshots satty --output-filename "$HOME/Pictures/Screenshots/edited_$(date +'%F_%H-%M-%S').png" --init-tool brush --copy-command wl-copy --filename' ;;
+    "Reverse search previous screenshot") footclient --class=popup -E sh -c 'dot-fzf-picker $HOME/Pictures/Screenshots dot-reverse-search' ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }
