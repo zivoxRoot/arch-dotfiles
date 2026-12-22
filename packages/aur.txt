@@ -10,3 +10,4 @@ zsh-pure-prompt
 # Utility
 gomi-bin
 python-validity
+hyprmon-bin

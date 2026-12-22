@@ -54,6 +54,8 @@ man-db
 tree
 zoxide
 rmpc
+caligula
+lazydocker
 
 # Background
 tlp
