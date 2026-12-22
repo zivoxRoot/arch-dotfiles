@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+
+# Open fzf to select an ISO to flash from ISO_DIR and give it to caligula
+# 
+# Usage: $0 [OPTIONS] ISO_DIR
+# 
+# OPTIONS
+# --help | -h: show help menu
+# 
+# ISO_DIR
+# Where to get the ISO from, defaults to ~/Downloads
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Open fzf to select an ISO to flash from ISO_DIR and give it to caligula
+
+Usage: $0 [OPTIONS] ISO_DIR
+
+OPTIONS
+--help | -h: show help menu
+
+ISO_DIR
+Where to get the ISO from, defaults to ~/Downloads
+EOF
+}
+
+ISO_DIR=""
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    -*) die "Unknown option $1" ;;
+    *) [[ $ISO_DIR == "" ]] || die "ISO_DIR set multiple times" && ISO_DIR="$1"; shift ;;
+  esac
+done
+
+[[ $ISO_DIR == "" ]] && ISO_DIR="$HOME/Downloads"
+mkdir -p "$ISO_DIR"
+
+find "$ISO_DIR" -type f -name "*.iso" | fzf | xargs -I{} caligula burn {}
