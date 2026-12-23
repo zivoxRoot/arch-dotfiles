@@ -76,7 +76,7 @@ main() {
     open) imv "$TARGET" ;;
     copy) wl-copy < "$TARGET" ;;
     search) dot-reverse-search "$TARGET" ;;
-    ocr) r=$(tesseract "$TARGET" - -l eng); copy=$(dunstify -A "copy,Copy" "OCR result" "$r"); if [[ $copy == "copy" ]]; then wl-copy "$r"; fi  ;;
+    ocr) dot-ocr-notify "$TARGET" ;;
     *) exit 0 ;;
   esac
 }
