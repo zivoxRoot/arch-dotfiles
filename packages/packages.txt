@@ -44,6 +44,9 @@ grim
 slurp
 wf-recorder
 hyprpicker
+tesseract
+tesseract-data-eng
+tesseract-data-fra
 
 # Sound
 pipewire

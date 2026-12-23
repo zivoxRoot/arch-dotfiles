@@ -69,13 +69,14 @@ main() {
   fi
 
   ok "Screenshot taken"
-  choice=$(dunstify -A "edit,Edit" -A "open,Open image" -A "copy,Copy" -A "search,Reverse search" "Screenshot taken $TARGET")
+  choice=$(dunstify -A "edit,Edit" -A "open,Open image" -A "copy,Copy" -A "search,Reverse search" -A "ocr,Get text" "Screenshot taken $TARGET")
 
   case $choice in
     edit) satty --filename "$TARGET" --output-filename "$SATTY_TARGET" --init-tool brush --copy-command wl-copy ;;
     open) imv "$TARGET" ;;
     copy) wl-copy < "$TARGET" ;;
     search) dot-reverse-search "$TARGET" ;;
+    ocr) r=$(tesseract "$TARGET" - -l eng); copy=$(dunstify -A "copy,Copy" "OCR result" "$r"); if [[ $copy == "copy" ]]; then wl-copy "$r"; fi  ;;
     *) exit 0 ;;
   esac
 }
