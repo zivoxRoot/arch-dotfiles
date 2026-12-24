@@ -9,7 +9,6 @@ set -euo pipefail
 
 if [[ $(systemctl is-active python3-validity.service) == "active" ]]; then
   info "Python validity already running, exiting"
-  exit 0
 else
   sudo systemctl enable --now python3-validity.service
   info "Started python validity"
