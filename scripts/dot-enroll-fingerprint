@@ -1,0 +1,131 @@
+#!/usr/bin/env bash
+
+# Interactive FZF-based program to manage fingerprints
+# 
+# Usage: $0 [OPTIONS] [--list | --delete | --verify | --register [FINGER] ]
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --list | -l: list registered fingers
+# --delete | -d [FINGER]: delete FINGER or ask for it
+# --verify [FINGER] | -v: verify a finger is registered
+# --register [FINGER] | -r [FINGER]: register FINGER or ask for it
+#
+# FINGER
+# Which finger to enroll, as [side]-[finger]: right-thumb for thumbs and right-index-finger for others
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Interactive FZF-based program to manage fingerprints
+
+Usage: $0 [OPTIONS] [--list | --delete | --verify | --register [FINGER] ]
+
+OPTIONS
+--help | -h: show help menu
+--list | -l: list registered fingers
+--delete | -d [FINGER]: delete FINGER or ask for it
+--verify [FINGER] | -v: verify a finger is registered
+--register [FINGER] | -r [FINGER]: register FINGER or ask for it
+
+FINGER
+Which finger to enroll, as [side]-[finger]: right-thumb for thumbs and right-index-finger for others
+EOF
+}
+
+FINGER=""
+LIST_ENROLLED=0
+VERIFY=0
+DELETE=0
+REGISTER=0
+
+choice_empty() {
+  if (( LIST_ENROLLED + VERIFY + DELETE + REGISTER == 0 )); then
+    return 0
+  fi
+  die "Invalid, you choose multiple unique flags"
+}
+
+get_flag() {
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --list|-l) choice_empty; LIST_ENROLLED=1; shift ;;
+    --verify|-v) choice_empty; VERIFY=1; shift ;;
+    --delete|-d) choice_empty; DELETE=1; shift ;;
+    --register|-r) choice_empty; REGISTER=1; shift ;;
+    *) die "Unknown option $1, --help for usage" ;;
+  esac
+}
+
+while [[ $# -gt 0 ]]; do
+  get_flag "$1"
+done
+
+if choice_empty; then
+  CHOICE=$(echo -e "List\nVerify\nDelete\nRegister" | fzf)
+  get_flag "--${CHOICE,,}"
+fi
+
+is_valid_finger() {
+  case "$FINGER" in
+    left-thumb) return 0 ;;
+    left-index-finger) return 0 ;;
+    left-middle-finger) return 0 ;;
+    left-ring-finger) return 0 ;;
+    left-little-finger) return 0 ;;
+    right-thumb) return 0 ;;
+    right-index-finger) return 0 ;;
+    right-middle-finger) return 0 ;;
+    right-ring-finger) return 0 ;;
+    right-little-finger) return 0 ;;
+  esac
+  return 1
+}
+
+choose_finger() {
+  FINGER=$(echo -e "right-thumb\nright-index-finger\nright-middle-finger\nright-ring-finger\nright-little-finger\nleft-thumb\nleft-index-finger\nleft-middle-finger\nleft-ring-finger\nleft-little-finger" | fzf)
+}
+
+main() {
+  # List
+  if [[ $LIST_ENROLLED -eq 1 ]]; then
+    fprintd-list "$USER"
+    exit 0
+  fi
+
+  # Verify
+  if [[ $VERIFY -eq 1 ]]; then
+    fprintd-verify
+    exit 0
+  fi
+
+  # Delete
+  if [[ $DELETE -eq 1 ]]; then
+    warn "Delete all your registered fingerprints!"
+  fi
+
+  if [[ $FINGER == "" ]]; then
+    choose_finger
+  fi
+
+  if ! is_valid_finger; then
+    die "Invalid finger: $FINGER"
+  fi
+
+  # Add fingerprint
+  fprintd-enroll --finger "$FINGER"
+}
+
+main
