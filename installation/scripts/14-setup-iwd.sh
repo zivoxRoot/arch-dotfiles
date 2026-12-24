@@ -20,7 +20,7 @@ if [[ -e "$IWD_CONF" ]] && [[ $(cat "$IWD_CONF") == "$IWD_CONTENT" ]]; then
   info "Iwd already configured"
 else
   info "Writing $IWD_CONF"
-  mkdir -p $(dirname "$IWD_CONF")
+  sudo mkdir -p $(dirname "$IWD_CONF")
   printf '%s\n' "$IWD_CONTENT" | sudo tee "$IWD_CONF" 2>/dev/null
 fi
 
