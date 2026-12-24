@@ -46,28 +46,28 @@ show_options() {
 
 MENUS=(
 "Apps"
-"System"
 "Screen capture"
 "Backups"
 "Appearance"
 "Packages"
+"System"
 )
 
 menu_system() {
   local options choice
   options=(
-  "Lock"
-  "Reboot"
+  "Lock screen"
   "Shutdown"
+  "Reboot"
   "Logout"
   "Suspend"
 )
   choice=$(show_options "${options[@]}")
 
   case $choice in
-    "Lock") hyprlock ;;
-    "Reboot") systemctl reboot ;;
+    "Lock screen") hyprlock ;;
     "Shutdown") systemctl poweroff ;;
+    "Reboot") systemctl reboot ;;
     "Logout") hyprctl dispatch exit ;;
     "Suspend") systemctl suspend ;;
     *) notify-send "Doesn't exist" ;;
@@ -165,11 +165,11 @@ main() {
 
   case $choice in
     "Apps") pkill rofi || rofi -show drun -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy ;;
-    "System") menu_system ;;
     "Screen capture") menu_screen_capture ;;
     "Backups") menu_backup ;;
     "Appearance") menu_appearance ;;
     "Packages") menu_packages ;;
+    "System") menu_system ;;
     *) notify-send "Doesn't exist'" ;;
   esac
 }
