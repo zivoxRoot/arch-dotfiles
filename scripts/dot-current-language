@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+
+# Show the selected language
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+# --notify | -n: send output as notification
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Show the selected language
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+--notify | -n: send output as notification
+EOF
+}
+
+NOTIFY=0
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --notify|-n) NOTIFY=1; shift ;;
+    *) die "Unknown option $1, --help for usage"
+  esac
+done
+
+LAYOUT=$(hyprctl devices -j | jq -r '.keyboards[] | select(.main) | .active_keymap')
+
+info "Keyboard layout: $LAYOUT"
+
+if [[ $NOTIFY -eq 1 ]]; then
+  dunstify -a osd "Keyboard layout: $LAYOUT"
+fi

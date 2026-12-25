@@ -15,6 +15,7 @@
   ],
   "modules-right": [
     "mpris",
+    "hyprland/language",
     "pulseaudio",
     "bluetooth",
     "network",

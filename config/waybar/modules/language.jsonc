@@ -1,0 +1,8 @@
+{
+  "hyprland/language": {
+    "format": "󰌌 {}",
+    "format-en": "Us",
+    "format-ru": "Ru",
+    "on-click": "hyprctl switchxkblayout all next"
+  }
+}
