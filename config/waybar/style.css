@@ -17,20 +17,9 @@ tooltip {
   background-color: @surface_container;
 }
 
-/* FIX: Make the text not ugly */
 tooltip label {
   color: @on_surface_variant;
   font-weight: normal;
-}
-
-#clock,
-#custom-notification,
-#workspaces,
-#pulseaudio,
-#bluetooth,
-#network,
-#battery {
-  /* margin: 0px 5px; */
 }
 
 #battery {
