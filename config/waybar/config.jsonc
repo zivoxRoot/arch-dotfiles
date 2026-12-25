@@ -1,0 +1,27 @@
+{
+  // Include all modules
+  "include": [
+    "~/.config/waybar/modules/*.jsonc"
+  ],
+
+  // General
+  "position": "top",
+  "layer": "top",
+  "spacing": 10,
+
+  // Modules ordering
+  "modules-left": [
+    "hyprland/workspaces"
+  ],
+  "modules-center": [
+    "clock",
+    "mpris"
+  ],
+  "modules-right": [
+    "custom/notification",
+    "pulseaudio",
+    "network",
+    "bluetooth",
+    "battery"
+  ]
+}

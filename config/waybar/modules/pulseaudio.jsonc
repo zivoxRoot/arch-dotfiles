@@ -1,0 +1,10 @@
+{
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": " ",
+    "format-icons": ["", "", ""],
+    "tooltip": false,
+    "reverse-scrolling": true,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+  }
+}

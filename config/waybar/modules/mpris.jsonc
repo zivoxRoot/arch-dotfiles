@@ -1,0 +1,22 @@
+{
+  "mpris": {
+    "format": "{player_icon} {artist} - {title}",
+    "format-paused": " {artist} - {title}",
+    "max-length": 25,
+    "interval": 1,
+    "player-icon": {
+      "default": "",
+      "zen": "",
+      "mpv": ""
+    },
+    "status-icons": {
+      "paused": "",
+      "playing": "▶",
+      "stopped": ""
+    },
+    "on-click": "playerctl play-pause",  // left-click = play/pause
+    "on-click-right": "playerctl next",  // right-click = next
+    "on-scroll-up": "playerctl previous",  // scroll = prev
+    "on-scroll-down": "playerctl position 10+"  // scroll-down = +10s
+  }
+}

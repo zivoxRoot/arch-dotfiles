@@ -9,6 +9,7 @@ rofi
 satty
 
 # Desktop UI & UX
+waybar
 matugen
 awww
 wl-clipboard

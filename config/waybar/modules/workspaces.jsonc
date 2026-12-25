@@ -1,0 +1,21 @@
+{
+  "hyprland/workspaces": {
+    // "format": "<sub>{icon}</sub>{windows}",
+    // "format-icons": {  // Hide workspace number 
+    //   "urgent": " ",
+    //   "active": " ",
+    //   "default": " "
+    // },
+    "format-window-separator": " ",
+    // "window-rewrite-default": "",
+    // "window-rewrite": {
+    //   "title<.*youtube.*>": "",
+    //   "class<.*telegram.*>": "",
+    //   "class<zen>": "",
+    //   "class<chromium> title<.*github.*>": "",
+    //   "kitty": "",
+    //   "zathura": "",
+    //   "yazi": ""
+    // }
+  }
+}

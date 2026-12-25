@@ -1,0 +1,15 @@
+{
+  "battery": {
+    "interval": 30,
+    "states": {
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{icon} {capacity}%",
+    "format-icons": ["", "", "", "", ""],
+    "format-charging": "󰂄 {capacity}%",
+    "max-length": 25,
+    "tooltip": true,
+    "tooltip-format": "{timeTo}"
+  }
+}

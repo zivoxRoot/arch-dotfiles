@@ -1,0 +1,13 @@
+{
+  "clock": {
+    "format": "{:%R}",
+    "tooltip-format": "<small>{calendar}</small>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "right",
+      "format": {
+        "today": "<span><b><u>{}</u></b></span>"
+      }
+    }
+  }
+}
