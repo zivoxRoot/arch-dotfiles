@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+
+# Watch bluetooth (de)connections and send a notification. Use as a daemon
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Watch bluetooth (de)connections and send a notification. Use as a daemon
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+EOF
+}
+
+if [[ $# -gt 0 ]]; then
+  if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
+    usage
+    exit 0
+  fi
+fi
+
+# Monitor udev input events directly
+info "Starting to watch udev events"
+udevadm monitor --udev --subsystem-match=input --property | while read -r line; do
+
+    # Capture the action from the 'UDEV' header line
+    if [[ "$line" =~ ^UDEV.*\ ([[:alpha:]]+)\ .*/devices/ ]]; then
+        action="${BASH_REMATCH[1]}"
+
+    # Capture the device name, filtering specifically for AVRCP devices
+    elif [[ "$line" =~ ^NAME=\"(.*)[[:space:]]*\(AVRCP\)\"$ ]]; then
+        device_name="${BASH_REMATCH[1]}"
+
+        case "$action" in
+            add) state="Connected" ;;
+            remove) state="Disconnected" ;;
+            *) continue ;;
+        esac
+
+        info "󰋋  $device_name" "$state"
+        dunstify "󰋋  $device_name" "$state"
+    fi
+done
