@@ -8,6 +8,7 @@
   "spacing": 10,
 
   "modules-left": [
+    "custom/logo",
     "hyprland/workspaces"
   ],
   "modules-center": [

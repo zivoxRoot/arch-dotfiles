@@ -26,8 +26,9 @@ tooltip label {
   margin-right: 10px;
 }
 
-#workspaces {
+#custom-logo {
   margin-left: 10px;
+  color: @primary
 }
 
 /* Workspace */
