@@ -1,5 +1,6 @@
 hl.config({
   input = {
+    kb_layout  = "us,ru",
     kb_options = "compose:ralt",
 
     touchpad   = {

@@ -120,6 +120,9 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
+-- switch keyboard layout
+hl.bind("CTRL + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout all next && dot-current-language --notify"))
+
 -- Brightness PC
 hl.bind(mainMod .. " + SHIFT + Prior", hl.dsp.exec_cmd("brightnessctl -n2 set 5%+ && dot-notify-brightness"),
   { locked = true, repeating = true })
