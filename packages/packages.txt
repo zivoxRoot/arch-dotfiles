@@ -59,6 +59,7 @@ pipewire-alsa
 pipewire-pulse
 wireplumber
 alsa-utils
+xdg-desktop-portal-hyprland
 
 # Terminal
 man-db

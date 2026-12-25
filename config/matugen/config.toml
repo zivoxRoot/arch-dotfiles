@@ -23,3 +23,8 @@ post_hook = "dunstctl reload"
 input_path = "./templates/waybar-colors.css"
 output_path = "~/.cache/waybar/waybar-colors.css"
 post_hook = "pkill -SIGUSR2 waybar"
+
+[templates.hyprland-preview-share-picker]
+input_path = "./templates/hyprland-share-picker.css"
+output_path = "~/.local/state/dotfiles/hyprland-share-picker.css"
+post_hook = "~/.config/hyprland-preview-share-picker/generate-style-css.sh"
