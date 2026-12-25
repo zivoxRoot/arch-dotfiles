@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+
+# Watch battery and send notification at tresholds. Use as daemon
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Watch battery and send notification at tresholds. Use as daemon
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+EOF
+}
+
+if [[ $# -gt 0 ]]; then
+  if [[ "$1" == "--help" ]] || [[ "$1" == "-h" ]]; then
+    usage
+    exit 0
+  fi
+fi
+
+notify_levels=(3 5 10 20 30)
+last_notify=100
+
+battery_level() {
+  local now=0 full=0 bat
+  for bat in /sys/class/power_supply/BAT*; do
+    [[ -r $bat/energy_now ]] || continue
+    now=$(( now + $(<"$bat/energy_now") ))
+    full=$(( full + $(<"$bat/energy_full") ))
+  done
+  (( full > 0 )) || die "No battery found"
+  echo $(( 100 * now / full ))
+}
+
+while true; do
+  bat_lvl=$(battery_level)
+  if [ $bat_lvl -gt $last_notify ]; then
+    last_notify=$bat_lvl
+  fi
+  for notify_level in ${notify_levels[@]}; do
+    if [ $bat_lvl -le $notify_level ]; then
+      if [ $notify_level -lt $last_notify ]; then
+        warn "Low Battery: $bat_lvl% battery remaining."
+        dunstify -u critical "Low Battery" "$bat_lvl% battery remaining."
+        last_notify=$bat_lvl
+      fi
+    fi
+  done
+  sleep 60
+done

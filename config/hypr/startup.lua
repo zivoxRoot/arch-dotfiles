@@ -6,6 +6,7 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("waybar")
   hl.exec_cmd("hyprsunset")
   hl.exec_cmd("dot-watch-bluetooth")
+  hl.exec_cmd("dot-watch-battery")
 
   -- Startup apps
   hl.exec_cmd("Telegram")
