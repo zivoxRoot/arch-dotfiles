@@ -1,6 +1,6 @@
 {
   "clock": {
-    "format": "{:%R}",
+    "format": "{:%A %B %d %R}",
     "tooltip-format": "<small>{calendar}</small>",
     "calendar": {
       "mode": "month",

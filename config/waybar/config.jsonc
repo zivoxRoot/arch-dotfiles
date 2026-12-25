@@ -11,15 +11,13 @@
     "custom/logo",
     "hyprland/workspaces"
   ],
-  "modules-center": [
-    "clock"
-  ],
   "modules-right": [
     "mpris",
     "hyprland/language",
-    "pulseaudio",
     "bluetooth",
     "network",
-    "battery"
+    "pulseaudio",
+    "battery",
+    "clock"
   ]
 }
