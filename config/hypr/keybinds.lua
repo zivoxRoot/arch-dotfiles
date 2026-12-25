@@ -14,7 +14,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("dot-wifi-manage"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("dot-bluetooth-manage"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 
-hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("hyprctl switchxkblayout all 0 && hyprlock"))
 
 -- Notifications
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("dunstctl history-pop"))

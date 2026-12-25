@@ -19,6 +19,8 @@ bluetui
 libnotify
 dunst
 brightnessctl
+hyprlock
+hypridle
 
 # Development
 tmux
