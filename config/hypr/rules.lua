@@ -73,3 +73,14 @@ hl.window_rule({
   center = 1,
   size = { "monitor_w * 0.7", "monitor_h * 0.7" },
 })
+
+-- Picture in picture mode
+hl.window_rule({
+  name = "browser-pip",
+  match = { title = "^[Pp]icture[- ]in[- ][Pp]icture$" },
+  float = true,
+  pin = true,
+  keep_aspect_ratio = true,
+  size = { "monitor_w*0.25", "monitor_h*0.25" },
+  move = { "monitor_w*0.75-20", "monitor_h*0.75-20" },
+})
