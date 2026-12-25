@@ -26,6 +26,7 @@ neovim
 yazi
 git
 docker
+docker-compose
 eza
 lazygit
 ripgrep
