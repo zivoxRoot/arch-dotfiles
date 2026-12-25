@@ -7,10 +7,10 @@ SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
 set -euo pipefail
 
-if [[ $(echo "$SHELL" | grep -q "zsh") == "" ]]; then
-  info "User shell already set to zsh, exiting"
-  exit 0
-else
+if [[ $(echo "$SHELL" | grep "zsh") == "" ]]; then
   chsh -s /bin/zsh
   info "User shell set to zsh"
+else
+  info "User shell already set to zsh, exiting"
+  exit 0
 fi
