@@ -17,7 +17,7 @@ output_path = "~/.local/state/dotfiles/rofi-colors.rasi"
 [templates.dunst]
 input_path = "./templates/dunstrc-colors"
 output_path = "~/.config/dunst/dunstrc"
-post_hook = "dunsctl reload"
+post_hook = "dunstctl reload"
 
 [templates.waybar]
 input_path = "./templates/waybar-colors.css"
