@@ -21,6 +21,7 @@ dunst
 brightnessctl
 hyprlock
 hypridle
+hyprsunset
 
 # Development
 tmux
