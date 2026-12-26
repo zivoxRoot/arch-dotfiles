@@ -3,7 +3,6 @@ local map = vim.keymap.set
 -- Common
 map({ "n", "v" }, "<esc>", ":noh<CR>", { desc = "Clear highlighting after search" })
 map({ "n", "v" }, "<leader>w", ":write<CR>", { desc = "Write file" })
-map({ "n", "v" }, "<leader>q", ":wq<CR>", { desc = "Write & quit file" })
 map({ "n", "v" }, "<leader>y", '"+y<CR>', { desc = "Copy to system clipboard" })
 
 -- Search
