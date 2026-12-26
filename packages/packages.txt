@@ -7,6 +7,7 @@ telegram-desktop
 obsidian
 rofi
 satty
+seahorse
 
 # Desktop UI & UX
 waybar
@@ -22,6 +23,8 @@ brightnessctl
 hyprlock
 hypridle
 hyprsunset
+gnome-keyring
+libsecret
 
 # Development
 tmux
