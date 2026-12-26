@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
 
-# Take a screenshot
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --select | -s: first select a part of the screen to screenshot (defaults to fullscreen screenshot)
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -25,7 +17,7 @@ usage() {
   cat <<EOF
 Take a screenshot
 
-Usage: $0 [OPTIONS]
+Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
 --help | -h: show help menu

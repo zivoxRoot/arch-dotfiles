@@ -1,15 +1,5 @@
 #!/usr/bin/env bash
 
-# Record the screen
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --select | -s: first select a part of the screen to record (defaults to fullscreen recording)
-# --notify | -n: send a notification on recording started/stopped
-# --sound | -s: records with the sound
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -27,7 +17,7 @@ usage() {
   cat <<EOF
 Record the screen
 
-Usage: $0 [OPTIONS]
+Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
 --help | -h: show help menu

@@ -1,15 +1,5 @@
 #!/usr/bin/env bash
 
-# Open fzf to select an ISO to flash from ISO_DIR and give it to caligula
-# 
-# Usage: $0 [OPTIONS] ISO_DIR
-# 
-# OPTIONS
-# --help | -h: show help menu
-# 
-# ISO_DIR
-# Where to get the ISO from, defaults to ~/Downloads
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -27,7 +17,7 @@ usage() {
   cat <<EOF
 Open fzf to select an ISO to flash from ISO_DIR and give it to caligula
 
-Usage: $0 [OPTIONS] ISO_DIR
+Usage: $(basename $0) [OPTIONS] ISO_DIR
 
 OPTIONS
 --help | -h: show help menu

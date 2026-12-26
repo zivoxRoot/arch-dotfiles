@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 
-# Watch bluetooth (de)connections and send a notification. Use as a daemon
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -24,7 +17,7 @@ usage() {
   cat <<EOF
 Watch bluetooth (de)connections and send a notification. Use as a daemon
 
-Usage: $0 [OPTIONS]
+Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
 --help | -h: show help menu

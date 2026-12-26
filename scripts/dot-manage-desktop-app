@@ -1,14 +1,5 @@
 #!/usr/bin/env bash
 
-# Show or hide (default) a list of desktop apps passed as arguments
-# 
-# Usage: $0 [OPTIONS] [DESKTOP APPS...]
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --dry-run | -d: show what it would do
-# --show | -s: show DESKTOP APPS
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -26,7 +17,7 @@ usage() {
   cat <<EOF
 Show or hide (default) a list of desktop apps passed as arguments
 
-Usage: $0 [OPTIONS] [DESKTOP APPS...]
+Usage: $(basename $0) [OPTIONS] [DESKTOP APPS...]
 
 OPTIONS
 --help | -h: show help menu

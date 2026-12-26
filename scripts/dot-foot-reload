@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
 
-# Reloads all window of the foot terminal
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --print | -p: print the generated sequence for foot, doesn't theme it
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -25,7 +17,7 @@ usage() {
   cat <<EOF
 Reloads all window of the foot terminal
 
-Usage: $0 [OPTIONS]
+Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
 --help | -h: show help menu

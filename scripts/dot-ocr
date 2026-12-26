@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
 
-# Search text in an image
-# 
-# Usage: $0 [OPTIONS] TARGET
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --notify | -n: output as a notification
-# 
-# TARGET
-# The image to OCR
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -28,7 +17,7 @@ usage() {
   cat <<EOF
 Search text in an image
 
-Usage: $0 [OPTIONS] TARGET
+Usage: $(basename $0) [OPTIONS] TARGET
 
 OPTIONS
 --help | -h: show help menu

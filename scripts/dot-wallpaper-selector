@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 
-# Select a wallpaper from ~/Pictures/Wallpapers using fzf
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -22,7 +15,7 @@ usage() {
   cat <<EOF
 Select a wallpaper from ~/Pictures/Wallpapers using fzf
 
-Usage: $0 [OPTIONS]
+Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
 --help | -h: show help menu

@@ -1,19 +1,5 @@
 #!/usr/bin/env bash
 
-# Creates a custom .desktop entry for a TUI
-# 
-# Usage: $0 [OPTIONS] PROGRAM
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --name | -n: name shown in the launcher
-# --icon | -i: icon shown in the launcher
-# --tui | -t: opens a selector to either create or select the app to remove
-# --remove | -r: removes the PROGRAM app if it exists
-#
-# APP
-# The TUI program to launch
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -31,7 +17,7 @@ usage() {
   cat <<EOF
 Creates a custom .desktop entry for a TUI
 
-Usage: $0 [OPTIONS] PROGRAM
+Usage: $(basename $0) [OPTIONS] PROGRAM
 
 OPTIONS
 --help | -h: show help menu

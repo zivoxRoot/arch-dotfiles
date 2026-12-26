@@ -2,7 +2,7 @@
 
 # Themes the hyprland-preview-share-picker dialog based on matugen theme
 # 
-# Usage: $0 [OPTIONS]
+# Usage: $(basename $0) [OPTIONS]
 # 
 # OPTIONS
 # --help | -h: show help menu
@@ -37,9 +37,6 @@ OUTPUT="$TARGET_DIR/style.css"
 YAML_CONFIG="$TARGET_DIR/config.yaml"
 
 [[ ! -f "$GEN_COLORS" ]] && die "Missing generated color theme at $GEN_COLORS"
-
-mkdir -p "$TARGET_DIR"
-echo "stylesheets: [style.css]" > "$YAML_CONFIG"
 
 FINAL_CSS=$(cat <<EOF
 * {

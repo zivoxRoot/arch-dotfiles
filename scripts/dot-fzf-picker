@@ -1,18 +1,5 @@
 #!/usr/bin/env bash
 
-# Opens fzf to choose from a list of images/videos, then run COMMAND on it
-# 
-# Usage: $0 [OPTIONS] TARGET COMMAND
-# 
-# OPTIONS
-# --help | -h: show help menu
-#
-# TARGET
-# The folder from which to show the images/videos
-#
-# COMMAND
-# The command to run on the selected item. All arguments after TARGET are part of COMMAND
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -30,7 +17,7 @@ usage() {
   cat <<EOF
 Opens fzf to choose from a list of images/videos, then run COMMAND on it
 
-Usage: $0 [OPTIONS] TARGET COMMAND
+Usage: $(basename $0) [OPTIONS] TARGET COMMAND
 
 OPTIONS
 --help | -h: show help menu

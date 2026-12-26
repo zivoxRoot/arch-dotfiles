@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 
-# Launch the main menu with rofi
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -24,7 +17,7 @@ usage() {
   cat <<EOF
 Launch the main menu with rofi
 
-Usage: $0 [OPTIONS]
+Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
 --help | -h: show help menu
@@ -151,7 +144,7 @@ menu_packages() {
 
   case $choice in
     "Install package") footclient --class=popup -E sh -c 'dot-manage-package' ;;
-    "Delete package") footclient --class=popup -E sh -c 'dot-manage-package --remove' ;;
+    "Remove package") footclient --class=popup -E sh -c 'dot-manage-package --remove' ;;
     "Update all packages") paru -Syu --noconfirm ;;
     "Add custom terminal app") footclient --class=popup -E sh -c "dot-manage-terminal-app --tui" ;;
     "Remove custom terminal app")  footclient --class=popup -E sh -c "dot-manage-terminal-app --remove --tui" ;;

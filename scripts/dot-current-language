@@ -1,13 +1,5 @@
 #!/usr/bin/env bash
 
-# Show the selected language
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --notify | -n: send output as notification
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -25,7 +17,7 @@ usage() {
   cat <<EOF
 Show the selected language
 
-Usage: $0 [OPTIONS]
+Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
 --help | -h: show help menu

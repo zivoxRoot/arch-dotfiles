@@ -1,16 +1,5 @@
 #!/usr/bin/env bash
 
-# Do a reverse search on an image on yandex by default
-# 
-# Usage: $0 [OPTIONS] TARGET
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --google | -g: use google search
-#
-# TARGET
-# The path to the image to search
-
 set -euo pipefail
 
 if [ -t 1 ]; then
@@ -28,7 +17,7 @@ usage() {
   cat <<EOF
 Do a reverse search on an image on yandex by default
 
-Usage: $0 [OPTIONS] TARGET
+Usage: $(basename $0) [OPTIONS] TARGET
 
 OPTIONS
 --help | -h: show help menu

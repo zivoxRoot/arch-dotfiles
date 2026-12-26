@@ -1,20 +1,5 @@
 #!/usr/bin/env bash
 
-# Create a symlink for each file and directory in SRC in DEST
-# 
-# Usage: $0 [OPTIONS] SRC DEST
-# 
-# OPTIONS
-# --help | -h: show help menu
-# --dry-run | -d: show what it would do
-# --backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
-# 
-# SRC
-# The folder in which each file and directory will be symlinked to DEST
-# 
-# DEST
-# The directory in which links to files and directories in SRC are created
-
 set -euo pipefail
 shopt -s nullglob dotglob
 
@@ -33,7 +18,7 @@ usage() {
   cat <<EOF
 Create a symlink for each file and directory in SRC in DEST
 
-Usage: $0 [OPTIONS] SRC DEST
+Usage: $(basename $0) [OPTIONS] SRC DEST
 
 OPTIONS
 --help | -h: show help menu
