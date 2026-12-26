@@ -46,6 +46,7 @@ npm
 tree-sitter
 tree-sitter-cli
 gcc
+shellcheck
 
 # Various programs
 rsync
