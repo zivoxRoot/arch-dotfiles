@@ -4,6 +4,34 @@
 
 A good screen sharing experience using *Google Meet*, *Zoom*, or a similar software.
 
+## Architecture overview diagram
+
+```mermaid
+flowchart TB
+	xdg_desktop_portal["xdg-desktop-portal"]
+	xdg_desktop_portal_hyprland["xdg-desktop-portal-hyprland"]
+	hyprland_share_picker_git["hyprland-share-picker-git"]
+	matugen["matugen"]
+	generated_colors["Colors"]
+	dot_share_picker_css["dot-share-picker-css"]
+	config_yaml["config-yaml"]
+	style_css["style-css"]
+
+	xdg_desktop_portal --> xdg_desktop_portal_hyprland
+	hyprland_share_picker_git --> xdg_desktop_portal_hyprland
+	
+	subgraph UI
+		direction TD
+		matugen -- Generates --> generated_colors
+		matugen -- Launches --> dot_share_picker_css
+		dot_share_picker_css --> config_yaml
+		dot_share_picker_css --> style_css
+		generated_colors --> style_css
+		style_css --> hyprland_share_picker_git
+		config_yaml --> hyprland_share_picker_git
+	end
+```
+
 ## Components
 
 The package `xdg-desktop-portal-hyprland` handles the screen sharing, using `xdg-desktop-portal` under the hood. It doesn't need to be started manually.
