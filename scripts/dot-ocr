@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
 
-# Search text in an image, output it to the terminal and send a notification to copy it
+# Search text in an image
 # 
 # Usage: $0 [OPTIONS] TARGET
 # 
 # OPTIONS
 # --help | -h: show help menu
+# --notify | -n: output as a notification
 # 
 # TARGET
 # The image to OCR
@@ -25,12 +26,13 @@ die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
 
 usage() {
   cat <<EOF
-Search text in an image, output it to the terminal and send a notification to copy it
+Search text in an image
 
 Usage: $0 [OPTIONS] TARGET
 
 OPTIONS
 --help | -h: show help menu
+--notify | -n: output as a notification
 
 TARGET
 The image to OCR
@@ -38,10 +40,12 @@ EOF
 }
 
 TARGET=""
+NOTIFY=0
 
 while [[ $# -gt 0 ]]; do
   case $1 in
     --help|-h) usage; exit 0 ;;
+    --notify|-n) NOTIFY=1; shift ;;
     -*) die "Unknown option $1, --help for usage" ;;
     *)
       [[ $TARGET == "" ]] || die "TARGET set multiple times" && TARGET="$1"
@@ -60,14 +64,18 @@ main () {
   result=$(tesseract "$TARGET" - -l eng)
 
   ok "OCR finished on $TARGET"
-  info "RESULT: $result"
+  info "RESULT START"
+  echo "$result"
+  info "RESULT END"
 
-  choice=$(dunstify -A "copy,Copy" "OCR result" "$result")
+  if [[ $NOTIFY -eq 1 ]]; then
+    choice=$(dunstify -A "copy,Copy" "OCR result" "$result")
 
-  if [[ $choice == "copy" ]]; then
-    wl-copy "$result"
-  else
-    dunstify "Doesn't exist: $choice"
+    if [[ $choice == "copy" ]]; then
+      wl-copy "$result"
+    else
+      dunstify "Doesn't exist: $choice"
+    fi
   fi
 }
 
