@@ -143,7 +143,7 @@ menu_packages() {
   local options choice
   options=(
   "Install package"
-  "Remove package"
+  "Delete package"
   "Add custom terminal app"
   "Remove custom terminal app"
 )
@@ -151,7 +151,7 @@ menu_packages() {
 
   case $choice in
     "Install package") footclient --class=popup -E sh -c 'dot-manage-package' ;;
-    "Remove package") footclient --class=popup -E sh -c 'dot-manage-package --remove' ;;
+    "Delete package") footclient --class=popup -E sh -c 'dot-manage-package --remove' ;;
     "Update all packages") paru -Syu --noconfirm ;;
     "Add custom terminal app") footclient --class=popup -E sh -c "dot-manage-terminal-app --tui" ;;
     "Remove custom terminal app")  footclient --class=popup -E sh -c "dot-manage-terminal-app --remove --tui" ;;
