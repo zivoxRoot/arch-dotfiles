@@ -84,3 +84,12 @@ hl.window_rule({
   size = { "monitor_w*0.25", "monitor_h*0.25" },
   move = { "monitor_w*0.75-20", "monitor_h*0.75-20" },
 })
+
+-- Float obsidian settings
+hl.window_rule({
+  name = "float-obsidian-settings",
+  match = { class = "md.obsidian.Obsidian", title = "^Settings.*" },
+  float = 1,
+  center = 1,
+  size = { "monitor_w * 0.7", "monitor_h * 0.7" },
+})
