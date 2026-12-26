@@ -28,6 +28,8 @@ APPS_TO_HIDE=(
 	vim.desktop
 	xdg-desktop-portal-gtk.desktop
 	yazi.desktop
+  xgps.desktop
+  xgpsspeed.desktop
 )
 FAILURES=0
 
