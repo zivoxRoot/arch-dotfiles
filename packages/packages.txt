@@ -8,6 +8,7 @@ obsidian
 rofi
 satty
 seahorse
+thunderbird
 
 # Desktop UI & UX
 waybar
