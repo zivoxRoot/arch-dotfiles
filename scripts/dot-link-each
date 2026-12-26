@@ -21,15 +21,15 @@ Create a symlink for each file and directory in SRC in DEST
 Usage: $(basename $0) [OPTIONS] SRC DEST
 
 OPTIONS
---help | -h: show help menu
---dry-run | -d: show what it would do
---backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
+  -h, --help     show help menu
+  -d, --dry-run  show what it would do
+  -b, --backup   instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
 
 SRC
-The folder in which each file and directory will be symlinked to DEST
+  The folder in which each file and directory will be symlinked to DEST
 
 DEST
-The directory in which links to files and directories in SRC are created
+  The directory in which links to files and directories in SRC are created
 EOF
 }
 

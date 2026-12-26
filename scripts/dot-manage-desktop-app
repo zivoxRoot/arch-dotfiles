@@ -20,9 +20,9 @@ Show or hide (default) a list of desktop apps passed as arguments
 Usage: $(basename $0) [OPTIONS] [DESKTOP APPS...]
 
 OPTIONS
---help | -h: show help menu
---dry-run | -d: show what it would do
---show | -s: show DESKTOP APPS
+  -h, --help     show help menu
+  -d, --dry-run  show what it would do
+  -s, --show     show DESKTOP APPS
 EOF
 }
 

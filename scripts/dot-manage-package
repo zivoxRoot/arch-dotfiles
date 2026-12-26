@@ -20,8 +20,8 @@ Install or uninstall packages through a custom TUI
 Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
---remove | -r: remove package
+  -h, --help    show help menu
+  -r, --remove  remove package
 EOF
 }
 

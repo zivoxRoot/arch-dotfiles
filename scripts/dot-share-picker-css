@@ -27,7 +27,7 @@ Themes the hyprland-preview-share-picker dialog based on matugen theme
 Usage: $0 [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
+  -n, --help  show help menu
 EOF
 }
 

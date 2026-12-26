@@ -20,11 +20,11 @@ Do a reverse search on an image on yandex by default
 Usage: $(basename $0) [OPTIONS] TARGET
 
 OPTIONS
---help | -h: show help menu
---google | -g: use google search
+  -h, --help    show help menu
+  -g, --google  use google search
 
 TARGET
-The path to the image to search
+  The path to the image to search
 EOF
 }
 

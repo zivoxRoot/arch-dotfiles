@@ -20,8 +20,8 @@ Show the selected language
 Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
---notify | -n: send output as notification
+  -h, --help    show help menu
+  -n, --notify  send output as notification
 EOF
 }
 

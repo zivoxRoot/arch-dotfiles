@@ -20,9 +20,9 @@ Record the screen
 Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
---select | -s: first select a part of the screen to record (defaults to fullscreen recording)
---notify | -n: send a notification on recording started/stopped
+  -h, --help    show help menu
+  -s, --select  first select a part of the screen to record (defaults to fullscreen recording)
+  -n, --notify  send a notification on recording started/stopped
 EOF
 }
 

@@ -20,14 +20,14 @@ Interactive FZF-based program to manage fingerprints
 Usage: $(basename $0) [OPTIONS] [--list | --delete | --verify | --register [FINGER] ]
 
 OPTIONS
---help | -h: show help menu
---list | -l: list registered fingers
---delete | -d [FINGER]: delete FINGER or ask for it
---verify [FINGER] | -v: verify a finger is registered
---register [FINGER] | -r [FINGER]: register FINGER or ask for it
+  -h, --help               show help menu
+  -l, --list               list registered fingers
+  -d, --delete [FINGER]    delete FINGER or ask for it
+  -v, --verify [FINGER]    verify a finger is registered
+  -r, --register [FINGER]  register FINGER or ask for it
 
 FINGER
-Which finger to enroll, as [side]-[finger]: right-thumb for thumbs and right-index-finger for others
+  Which finger to enroll, as [side]-[finger]: right-thumb for thumbs and right-index-finger for others
 EOF
 }
 

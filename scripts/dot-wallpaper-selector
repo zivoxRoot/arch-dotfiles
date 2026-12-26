@@ -18,7 +18,7 @@ Select a wallpaper from ~/Pictures/Wallpapers using fzf
 Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
+  -h, --help  show help menu
 EOF
 }
 

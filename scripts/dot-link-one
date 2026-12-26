@@ -20,16 +20,18 @@ Symlinks a file or directory SRC to DEST. Creates DEST if it doesn't exist
 Usage: $(basename $0) [OPTIONS] SRC DEST
 
 OPTIONS
---help | -h: show help menu
---dry-run | -d: show what it would do
---backup | -b: instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
+  -h, --help     show help menu
+  -d, --dry-run  show what it would do
+  -b, --backup   instead of skipping if a file is already present, back it up as <FILE>.<DATE>.bak
 
 SRC
-The path of the file to symlink to DEST
+  The path of the file to symlink to DEST
 
 DEST
-The directory in which links to SRC are created\n
-Returns 0 on successful linking, 1 on error, 2 on skipping (file already exists, not in --backup mode), 3 on links already ok
+  The directory in which links to SRC are created\n
+
+RETURN VALUE
+  Return 0 on successful linking, 1 on error, 2 on skipping (file already exists, not in --backup mode), 3 on links already ok
 EOF
 }
 

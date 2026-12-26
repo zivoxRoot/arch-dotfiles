@@ -20,13 +20,13 @@ Opens fzf to choose from a list of images/videos, then run COMMAND on it
 Usage: $(basename $0) [OPTIONS] TARGET COMMAND
 
 OPTIONS
---help | -h: show help menu
+  -h, --help  show help menu
 
 TARGET
-The folder from which to show the images/videos
+  The folder from which to show the images/videos
 
 COMMAND
-The command to run on the selected item. All arguments after TARGET are part of COMMAND
+  The command to run on the selected item. All arguments after TARGET are part of COMMAND
 EOF
 }
 

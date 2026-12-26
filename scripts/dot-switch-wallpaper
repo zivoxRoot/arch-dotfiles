@@ -20,11 +20,11 @@ Switch the wallpaper and cache it, and the matugen color theme. Can change the t
 Usage: $(basename $0) [OPTIONS] TARGET
 
 OPTIONS
---help | -h: show help menu
---toggle-theme | -t: toggle between dark/light theme, with no TARGET argument it keeps the same wallpaper
+  -n, --help          show help menu
+  -t, --toggle-theme  toggle between dark/light theme, with no TARGET argument it keeps the same wallpaper
 
 TARGET
-The image to put as a wallpaper
+  The image to put as a wallpaper
 EOF
 }
 

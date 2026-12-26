@@ -20,11 +20,11 @@ Search text in an image
 Usage: $(basename $0) [OPTIONS] TARGET
 
 OPTIONS
---help | -h: show help menu
---notify | -n: output as a notification
+  -h, --help    show help menu
+  -n, --notify  output as a notification
 
 TARGET
-The image to OCR
+  The image to OCR
 EOF
 }
 

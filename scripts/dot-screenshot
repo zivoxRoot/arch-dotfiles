@@ -20,9 +20,9 @@ Take a screenshot
 Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
---select | -s: first select a part of the screen to screenshot (defaults to fullscreen screenshot)
---notify | -n: send a notification on screenshot
+  -n, --help    show help menu
+  -s, --select  first select a part of the screen to screenshot (defaults to fullscreen screenshot)
+  -n, --notify  send a notification on screenshot
 EOF
 }
 

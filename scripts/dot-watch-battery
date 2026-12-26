@@ -20,7 +20,7 @@ Watch battery and send notification at tresholds. Use as daemon
 Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
+  -h, --help  show help menu
 EOF
 }
 

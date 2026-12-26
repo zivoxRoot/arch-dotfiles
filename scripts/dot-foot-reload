@@ -20,8 +20,8 @@ Reloads all window of the foot terminal
 Usage: $(basename $0) [OPTIONS]
 
 OPTIONS
---help | -h: show help menu
---print | -p: print the generated sequence for foot, doesn't theme it
+  -h, --help   show help menu
+  -p, --print  print the generated sequence for foot, doesn't theme it
 EOF
 }
 
