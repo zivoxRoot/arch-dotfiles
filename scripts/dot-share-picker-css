@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+
+# Themes the hyprland-preview-share-picker dialog based on matugen theme
+# 
+# Usage: $0 [OPTIONS]
+# 
+# OPTIONS
+# --help | -h: show help menu
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Themes the hyprland-preview-share-picker dialog based on matugen theme
+
+Usage: $0 [OPTIONS]
+
+OPTIONS
+--help | -h: show help menu
+EOF
+}
+
+TARGET_DIR="$HOME/.config/hyprland-preview-share-picker"
+GEN_COLORS="$HOME/.local/state/dotfiles/hyprland-share-picker.css"
+OUTPUT="$TARGET_DIR/style.css"
+YAML_CONFIG="$TARGET_DIR/config.yaml"
+
+[[ ! -f "$GEN_COLORS" ]] die "Missing generated color theme at $GEN_COLORS"
+
+mkdir -p "$TARGET_DIR"
+echo "stylesheets: [style.css]" > "$YAML_CONFIG"
+
+FINAL_CSS=$(cat <<EOF
+* {
+  all: unset;
+  font-family: "CaskaydiaCove Nerd Font Mono";
+  color: %text%;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+window {
+  background-color: %bg%;
+}
+
+.window {
+  border-radius: 5px;
+  background-color: %bg%;
+  border: solid 2px %accent%;
+  margin: 2px;
+}
+
+tabs {
+  padding: 0.5rem 1rem;
+}
+
+tabs > tab {
+  margin-right: 1rem;
+}
+
+.tab-label {
+  color: %text-muted%;
+  transition: all 0.2s ease;
+}
+
+tabs > tab:checked > .tab-label,
+tabs > tab:active > .tab-label {
+  text-decoration: underline currentColor;
+  color: %text%;
+}
+
+tabs > tab:focus > .tab-label {
+  color: %text%;
+}
+
+.page {
+  padding: 1rem;
+}
+
+.image-label {
+  font-size: 12px;
+  padding: 0.25rem;
+}
+
+flowboxchild > .card,
+button > .card {
+  transition: all 0.2s ease;
+  border: solid 2px transparent;
+  border-color: %surface%;
+  border-radius: 5px;
+  background-color: %surface%;
+  padding: 5px;
+}
+
+flowboxchild:active > .card,
+flowboxchild:selected > .card,
+button:active > .card,
+button:selected > .card,
+button:focus > .card {
+  border: solid 2px %accent%;
+}
+
+.image {
+  border-radius: 5px;
+}
+
+.region-button {
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  background-color: %accent%;
+  color: %accent-text%;
+  transition: all 0.2s ease;
+}
+
+.region-button:not(:disabled):hover,
+.region-button:not(:disabled):focus {
+  background-color: %accent-hover%;
+}
+
+.region-button:disabled {
+  background-color: %text-muted%;
+  color: %border%;
+}
+EOF)
+
+# Read generated-colors.css line by line for color variables
+while read -r line; do
+  # Match lines like: @define-color name #hex;
+  if [[ $line =~ @define-color\ ([a-zA-Z0-9_-]+)\ ([#a-fA-F0-9]+)\; ]]; then
+    VAR_NAME="${BASH_REMATCH[1]}"
+    COLOR_VAL="${BASH_REMATCH[2]}"
+
+    # Replace %VAR_NAME% with COLOR_VAL
+    FINAL_CSS="${FINAL_CSS//%$VAR_NAME%/$COLOR_VAL}"
+  fi
+done <"$GEN_COLORS"
+
+# Write to the final style.css
+echo "$FINAL_CSS" >"$OUTPUT"
