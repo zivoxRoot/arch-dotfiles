@@ -7,6 +7,10 @@ hl.bind(mainMod .. " + CTRL + N", hl.dsp.exec_cmd("dunstctl set-paused toggle"))
 hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl close-all"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("dunstctl context"))
 
+-- STT
+hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("dot-stt-toggle fr"))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("dot-stt-toggle en"))
+
 -- Screen lock
 hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("hyprctl switchxkblayout all 0 && hyprlock"))
 

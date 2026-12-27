@@ -26,6 +26,8 @@ hypridle
 hyprsunset
 gnome-keyring
 libsecret
+wtype
+whisper-cpp
 
 # Development
 tmux
