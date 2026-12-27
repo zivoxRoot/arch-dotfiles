@@ -90,6 +90,13 @@ zsh-autosuggestions
 zsh-syntax-highlighting
 zsh-completions
 
+# Virtualization
+qemu-full
+libvirt
+virt-install
+virt-manager
+dnsmasq
+
 # Fonts
 ttf-cascadia-code-nerd
 ttf-jetbrains-mono-nerd
