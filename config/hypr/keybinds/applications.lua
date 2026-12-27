@@ -1,7 +1,7 @@
 local mainMod     = "SUPER"
 
 local terminal    = "footclient"
-local fileManager = "dolphin"
+local fileManager = "nautilus"
 local appMenu     = "pkill rofi || rofi -show drun -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy"
 local mainMenu    = "dot-main-menu"
 
