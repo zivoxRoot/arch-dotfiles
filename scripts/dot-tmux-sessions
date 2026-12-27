@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Manage the projects you want to open in tmux
+
+Usage: $(basename $0) [OPTIONS] [TARGET]
+
+OPTIONS
+  -h, --help  help message
+  -a, --add TARGET  add a folder
+  -r, --remove TARGET remove a folder
+  -l, --list list all folders
+  -s, --start launch tmux
+
+TARGET
+  Path to the folder to add or remove
+EOF
+}
+
+ACTION=""
+TARGET=""
+STORAGE_FOLDER="$HOME/.config/tmux-sessions"
+STORAGE_FILE="$STORAGE_FOLDER/directories.txt"
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --add|-a) TARGET=${2:?Should pass FOLDER to --add}; ACTION="add"; shift 2 ;;
+    --remove|-r) TARGET=${2:?Should pass FOLDER to --remove}; ACTION="remove"; shift 2 ;;
+    --list|-l) ACTION="list"; shift ;;
+    --start|-s) ACTION="start"; shift ;;
+    *) die "Unknown action $1"
+  esac
+done
+
+mkdir -p "$STORAGE_FOLDER"
+touch "$STORAGE_FILE"
+
+session_name() {
+  local name
+  name=$(basename "$1")
+  printf '%s\n' "${name//[.:]/_}"
+}
+
+add() {
+  local other name
+  TARGET=$(realpath -e "$TARGET") || die "Path doesn't exist"
+  [[ -d $TARGET ]] || die "$TARGET isn't a folder"
+  if grep -Fxq "$TARGET" "$STORAGE_FILE"; then
+    info "$TARGET already listed in the sessions"
+    exit 0
+  fi
+  name=$(session_name "$TARGET")
+  while IFS= read -r other; do
+    if [[ $(session_name "$other") == "$name" ]]; then
+      die "Session name '$name' is already used by $other"
+    fi
+  done < "$STORAGE_FILE"
+  info "Adding $TARGET to file"
+  echo "$TARGET" >> "$STORAGE_FILE"
+}
+
+remove() {
+  local temp
+  TARGET=$(realpath -m "$TARGET")
+  if ! grep -Fxq "$TARGET" "$STORAGE_FILE"; then
+    info "$TARGET doesn't exist in the sessions"
+    exit 0
+  fi
+  temp=$(mktemp)
+  grep -Fxv "$TARGET" "$STORAGE_FILE" > "$temp" || [[ $? -eq 1 ]]
+  mv "$temp" "$STORAGE_FILE"
+}
+
+validate_list() {
+  local temp line
+  temp=$(mktemp)
+
+  while IFS= read -r line || [[ -n $line ]]; do
+    if [[ ! -e "$line" ]]; then
+      info "$line doesn't exist anymore, removing it"
+    elif [[ ! -d "$line" ]]; then
+      info "$line isn't a folder, removing it'"
+    else
+      echo "$line" >> "$temp"
+    fi
+  done < "$STORAGE_FILE"
+  mv "$temp" "$STORAGE_FILE"
+}
+
+list() {
+  validate_list
+  cat "$STORAGE_FILE"
+}
+
+start() {
+  local dir name
+  validate_list
+
+  while IFS= read -r dir || [[ -n $dir ]]; do
+    name=$(session_name "$dir")
+    if tmux has-session -t "=$name" 2>/dev/null; then
+      info "Session $name already exists, skipping"
+      continue
+    fi
+    tmux new-session -d -s "$name" -n editor -c "$dir"
+    # Open neovim
+    tmux send-keys -t "=$name:editor" 'nvim' Enter
+    # Open shell window next to it
+    tmux new-window -d -t "=$name:" -n shell -c "$dir"
+  done < "$STORAGE_FILE"
+  tmux attach
+}
+
+main() {
+  case "$ACTION" in
+    "add") add ;;
+    "remove") remove ;;
+    "list") list ;;
+    "start") start ;;
+    *) usage; exit 0 ;;
+  esac
+}
+
+main
