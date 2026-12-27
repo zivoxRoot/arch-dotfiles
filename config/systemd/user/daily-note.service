@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily note reminder
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/dot-daily-notify
+# Retry if dunst isn't ready yet
+Restart=on-failure
+RestartSec=30

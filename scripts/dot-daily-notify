@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat <<EOF
+Sends a notification to directly launch dot-daily-task
+
+Usage: $(basename $0) [OPTIONS]
+
+OPTIONS
+  -h, --help  show help menu
+EOF
+}
+
+if [[ $# -gt 0 ]]; then
+  [[ "$1" == "--help" || "$1" == "-h" ]] && usage; exit 0
+fi
+
+# Exit if daily note already exists
+[[ -e "$HOME/Documents/vault/daily/$(date +%F).md" ]] && exit 0
+
+action=$(dunstify -u critical -A "move,Move tasks" \
+    "Daily note" "Move unchecked tasks to today?")
+
+if [[ $action == "move" ]]; then
+    output=$(dot-daily-note)
+    dunstify "Daily note" "$output"
+fi

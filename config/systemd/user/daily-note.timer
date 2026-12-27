@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily note reminder every morning
+
+[Timer]
+OnCalendar=*-*-* 08:00
+# If the machine was off or asleep at 08:00, run when possible
+Persistent=true
+
+[Install]
+WantedBy=timers.target
