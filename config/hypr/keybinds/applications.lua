@@ -6,10 +6,10 @@ local appMenu     = "pkill rofi || rofi -show drun -theme $HOME/.config/rofi/the
 local mainMenu    = "dot-main-menu"
 
 -- Apps
-hl.bind(mainMod .. " + Q", hl.dsp.window.close())
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(appMenu))
-hl.bind("ALT + Space", hl.dsp.exec_cmd(mainMenu))
-hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("dot-wifi-manage"))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("dot-bluetooth-manage"))
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
+hl.bind(mainMod .. " + Q", hl.dsp.window.close(), { description = "Close focused window" })
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(appMenu), { description = "Open app launcher" })
+hl.bind("ALT + Space", hl.dsp.exec_cmd(mainMenu), { description = "Open main menu" })
+hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal), { description = "Open terminal" })
+hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("dot-wifi-manage"), { description = "Open wifi manager" })
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("dot-bluetooth-manage"), { description = "Open bluetooth manager" })
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager), { description = "Open file manager" })
