@@ -1,0 +1,78 @@
+#!/usr/bin/env python
+
+# Finds the last note, if it is today's note it doesn't do anything
+# otherwise it takes all unchecked tasks in the note and put them
+# in a new daily note with its template
+
+import datetime
+import pathlib
+import sys
+
+DEFAULT_DIR = pathlib.Path.home() / "Documents/vault/daily"
+
+
+def get_notes_dir() -> pathlib.Path:
+    path = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_DIR
+    try:
+        return path.resolve(strict=True)
+    except FileNotFoundError:
+        sys.exit(f"Could not find path '{path}'")
+
+
+def get_last_note(note_dir: pathlib.Path, today: str) -> pathlib.Path | None:
+    """Most recent note before today, or None"""
+    notes = sorted(p for p in note_dir.glob("*.md") if p.stem < today)
+    return notes[-1] if notes else None
+
+
+def split_tasks(note: pathlib.Path) -> tuple[list[str], list[str]]:
+    """Split a note into (unchecked tasks with subtasks, everything else)"""
+    tasks: list[str] = []
+    rest: list[str] = []
+    in_task = False
+    for line in note.read_text().splitlines():
+        if not (in_task and line.startswith((" ", "\t"))):
+            in_task = line.startswith("- [ ] ")
+        (tasks if in_task else rest).append(line)
+    return tasks, rest
+
+
+def create_daily_note(path: pathlib.Path, today: str, tasks: list[str]) -> None:
+    body: str = "\n".join(tasks)
+    path.write_text(f"# {today}\n## Tasks\n{body}\n## Notes\n## Journal\n")
+
+
+def usage() -> None:
+  print("Move unchecked tasks from the last daily note to today's daily note\n")
+  print(f"Usage: {pathlib.Path(sys.argv[0]).name} [OPTIONS] [PATH]\n")
+  print("OPTIONS")
+  print("  -h, --help  show help message\n")
+  print("PATH")
+  print(f"  The path of the daily notes, default to {DEFAULT_DIR}")
+
+
+def main() -> None:
+    if len(sys.argv) > 1:
+        if sys.argv[1] == "--help" or sys.argv[1] == "-h":
+          usage()
+          sys.exit(0)
+    notes_dir = get_notes_dir()
+    today = datetime.date.today().isoformat()
+    new_note = notes_dir / f"{today}.md"
+
+    if new_note.exists():
+        print("Today's note already exists, nothing to do")
+        return
+
+    last_note = get_last_note(notes_dir, today)
+    tasks, rest = split_tasks(last_note) if last_note else ([], [])
+
+    create_daily_note(new_note, today, tasks)
+    if last_note:
+        last_note.write_text("\n".join(rest) + "\n")
+    print(f"Last note found: {last_note.name if last_note else 'none'}")
+    print(f"Created note {new_note.name} with {len(tasks)} tasks")
+
+
+if __name__ == "__main__":
+    main()
