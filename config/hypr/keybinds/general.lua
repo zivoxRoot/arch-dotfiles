@@ -22,6 +22,10 @@ hl.bind(mainMod .. " + Delete", hl.dsp.exec_cmd("hyprctl switchxkblayout all 0 &
 hl.bind("CTRL + SPACE", hl.dsp.exec_cmd("hyprctl switchxkblayout all next && dot-current-language --notify"),
   { locked = true, description = "Switch keyboard layout" })
 
+-- Keybinds cheat sheet
+hl.bind(mainMod .. " + ALT + K", hl.dsp.exec_cmd("dot-keybinds-cheat-sheet"),
+  { description = "Open keybinds cheat sheet" })
+
 -- Brightness PC
 hl.bind(mainMod .. " + SHIFT + Prior", hl.dsp.exec_cmd("brightnessctl -n2 set 5%+ && dot-notify-brightness"),
   { locked = true, repeating = true, description = "Brightness up" })
