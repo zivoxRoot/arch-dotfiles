@@ -49,6 +49,7 @@ main () {
   local result choice
 
   info "Starting OCR on $TARGET"
+  dunstify "Starting OCR"
 
   result=$(tesseract "$TARGET" - -l eng)
 
@@ -62,8 +63,6 @@ main () {
 
     if [[ $choice == "copy" ]]; then
       wl-copy "$result"
-    else
-      dunstify "Doesn't exist: $choice"
     fi
   fi
 }
