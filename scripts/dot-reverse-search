@@ -98,9 +98,11 @@ EOF
 main() {
   if [[ $GOOGLE -eq 1 ]]; then
     info "Performing reverse search with Google"
+    dunstify "Revere search" "Searching with Google"
     google_search
   else
     info "Performing reverse search with Yandex"
+    dunstify "Revere search" "Searching with Yandex"
     yandex_search
   fi
 }
