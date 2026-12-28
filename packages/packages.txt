@@ -97,9 +97,10 @@ virt-install
 virt-manager
 dnsmasq
 
-# Fonts
+# Fonts & icons
 ttf-cascadia-code-nerd
 ttf-jetbrains-mono-nerd
+papirus-icon-theme
 
 # Dependencies
 unzip

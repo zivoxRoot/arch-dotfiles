@@ -14,7 +14,7 @@ apps=(
 "yazi|Yazi|yazi"
 "hyprmon|Monitors|video-display"
 "dot-usb-flasher|USB flasher|drive-removable-media-usb"
-"lazydocker|Docker|docker"
+"lazydocker|Docker|docker-desktop"
 "htop|Ressources|htop"
 )
 
