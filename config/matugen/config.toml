@@ -3,7 +3,7 @@
 [templates.foot]
 input_path = "./templates/foot-colors.ini"
 output_path = "~/.local/state/dotfiles/foot-colors.ini"
-post_hook = "dot-foot-reload"
+post_hook = "dot-foot-reload-theme"
 
 [templates.neovim]
 input_path = "./templates/nvim-colors.json"

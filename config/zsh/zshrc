@@ -100,7 +100,7 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Automatically theme new foot window
 if [[ $TERM == foot* && -t 1 ]]; then
-  dot-foot-reload --print
+  dot-foot-reload-theme --print
 fi
 
 # Tools
