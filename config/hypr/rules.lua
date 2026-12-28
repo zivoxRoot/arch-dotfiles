@@ -67,7 +67,7 @@ hl.window_rule({
 
 -- Float mpv
 hl.window_rule({
-  name = "float-imv",
+  name = "float-mpv",
   match = { class = "mpv" },
   float = 1,
   center = 1,
