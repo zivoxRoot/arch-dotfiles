@@ -100,6 +100,7 @@ dnsmasq
 # Fonts & icons
 ttf-cascadia-code-nerd
 ttf-jetbrains-mono-nerd
+noto-fonts-emoji
 papirus-icon-theme
 
 # Dependencies
