@@ -146,4 +146,4 @@ done <"$GEN_COLORS"
 
 # Write to the final style.css
 echo "$FINAL_CSS" >"$OUTPUT"
-ecoh "stylesheets: [style.css]" > "$YAML_CONFIG"
+echo "stylesheets: [style.css]" > "$YAML_CONFIG"
