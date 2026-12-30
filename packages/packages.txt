@@ -29,6 +29,9 @@ libsecret
 wtype
 whisper-cpp
 zbar
+xdg-desktop-portal-gtk
+adw-gtk-theme
+qt6ct
 
 # Development
 tmux

@@ -65,24 +65,37 @@ get_current_theme() {
 }
 
 toggle_theme() {
-  if [[ "$CURRENT_THEME" == "dark" ]]; then
-    CURRENT_THEME="light"
-  else
-    CURRENT_THEME="dark"
-  fi
+  if [[ "$CURRENT_THEME" == "dark" ]]; then CURRENT_THEME="light"; else CURRENT_THEME="dark"; fi
   echo "$CURRENT_THEME" > "$CURRENT_THEME_PATH"
+}
+
+apply_theme() {
+  local gtk qt
+  gtk=adw-gtk3
+  qt=airy
+  if [[ $CURRENT_THEME == "dark" ]]; then gtk=adw-gtk3-dark qt=darker; fi
+
+  gsettings set org.gnome.desktop.interface color-scheme "prefer-$CURRENT_THEME"
+  gsettings set org.gnome.desktop.interface gtk-theme "$gtk"
+  sed -i --follow-symlinks "s|^color_scheme_path=.*|color_scheme_path=/usr/share/qt6ct/colors/$qt.conf|" "$HOME/.config/qt6ct/qt6ct.conf"
 }
 
 mkdir -p "$CACHE_PATH"
 
 main() {
+  local wall_pid
+
   get_current_theme
-  if [[ $TOGGLE_THEME -eq 1 ]]; then
-    toggle_theme
-  fi
-  awww img --transition-type random "$TARGET"
+  if [[ $TOGGLE_THEME -eq 1 ]]; then toggle_theme; fi
+
+  awww img --transition-type random "$TARGET" &
+  wall_pid=$!
+
   matugen --mode "$CURRENT_THEME" --type scheme-fruit-salad --source-color-index 0 image "$TARGET"
-  [[ ! "$TARGET" == "$CACHED_WALLPAPER" ]] && cp "$TARGET" "$CACHED_WALLPAPER"
+  apply_theme
+
+  wait "$wall_pid"
+  [[ "$TARGET" != "$CACHED_WALLPAPER" ]] && cp "$TARGET" "$CACHED_WALLPAPER"
   ok "Wallpaper and theme switched"
 }
 

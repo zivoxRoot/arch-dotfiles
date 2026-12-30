@@ -44,6 +44,14 @@ Here are the next steps for you to have your setup completed
 ### Sync laptop with phone
 - Open `syncthing`'s web UI on laptop (localhost:8384)
 
+### Dark & light theme
+
+In zen browser about:config page, set
+
+- widget.use-xdg-desktop-portal.settings: 1
+- ui.systemUsesDarkTheme: not set
+- layout.css.prefers-color-scheme.content-override: 2
+
 ### Register your fingerprints for sudo and login
 - Open the main menu and launch **Register fingerprint**
 EOF
