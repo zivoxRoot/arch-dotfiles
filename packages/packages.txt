@@ -28,6 +28,7 @@ gnome-keyring
 libsecret
 wtype
 whisper-cpp
+zbar
 
 # Development
 tmux

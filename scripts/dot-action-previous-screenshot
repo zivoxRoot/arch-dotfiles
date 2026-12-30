@@ -42,7 +42,7 @@ main () {
   local image action
 
   image=$(find "$TARGET" -type f | fzf --preview 'chafa -f sixel -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}')
-  action=$(echo -e "Open\nEdit\nReverse search\nOCR" | rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy -p "What to do")
+  action=$(echo -e "Open\nEdit\nReverse search\nOCR\nQR code" | rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy -p "What to do")
 
   trap '' HUP
 
@@ -51,6 +51,7 @@ main () {
     "Edit") setsid -f satty --output-filename $HOME/Pictures/Screenshots/edited_$(date +'%F_%H-%M-%S').png --init-tool brush --copy-command wl-copy --filename "$image" </dev/null >/dev/null 2>&1 ;;
     "Reverse search") setsid -f dot-reverse-search "$image" </dev/null >/dev/null 2>&1 ;;
     "OCR") setsid -f dot-ocr --notify "$image" </dev/null >/dev/null 2>&1 ;;
+    "QR code") setsid -f dot-qr-scan --notify "$image" </dev/null >/dev/null 2>&1 ;;
     *) dunstify "Invalid action $action"
   esac
 }
