@@ -68,9 +68,12 @@ show_remove_tui() {
 }
 
 show_add_tui() {
+  local big
   read -r -p "PROGRAM you want to create (e.g., impala): " PROGRAM
   read -r -p "NAME for this program (e.g., 'Wifi manager'): " NAME
   read -r -p "ICON for this program (e.g., 'utilities-terminal'): " ICON
+  read -r -p "Should it be big? (empty for no): " big
+  [[ $big != "" ]] && BIG=1
   [[ $ICON == "" ]] && ICON="utilities-terminal"
 }
 
