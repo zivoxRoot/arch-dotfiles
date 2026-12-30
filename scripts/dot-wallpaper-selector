@@ -34,6 +34,6 @@ WALLPAPERS_PATH="$HOME/Pictures/Wallpapers"
 [[ ! -e "$WALLPAPERS_PATH" ]] && die "Wallpaper path doesn't exist: $WALLPAPERS_PATH'"
 
 # shellcheck disable=SC2016
-TARGET=$(find "$WALLPAPERS_PATH" -type f | fzf --preview 'chafa -f sixel -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}')
+TARGET=$(find "$WALLPAPERS_PATH" -type f -maxdepth 1 | fzf --preview 'chafa -f sixel -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}')
 ok "Got wallpaper $TARGET"
 dot-switch-wallpaper "$TARGET"
