@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Switch the wallpaper and cache it, and the matugen color theme. Can change the theme light/dark.
 
-Usage: $(basename $0) [OPTIONS] TARGET
+Usage: $(basename "$0") [OPTIONS] TARGET
 
 OPTIONS
   -n, --help          show help menu

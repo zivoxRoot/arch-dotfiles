@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Do a reverse search on an image on yandex by default
 
-Usage: $(basename $0) [OPTIONS] TARGET
+Usage: $(basename "$0") [OPTIONS] TARGET
 
 OPTIONS
   -h, --help    show help menu

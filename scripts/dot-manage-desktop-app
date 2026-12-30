@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Show or hide (default) a list of desktop apps passed as arguments
 
-Usage: $(basename $0) [OPTIONS] [DESKTOP APPS...]
+Usage: $(basename "$0") [OPTIONS] [DESKTOP APPS...]
 
 OPTIONS
   -h, --help     show help menu
@@ -30,7 +30,6 @@ SOURCE="/usr/share/applications"
 TARGET="$HOME/.local/share/applications"
 
 HIDE=1
-SHOW=0
 DRY_RUN=0
 APPS=()
 
@@ -41,11 +40,11 @@ NOT_EXIST=0
 while [[ $# -gt 0 ]]; do
 	case $1 in
 		--help|-h) usage; exit 0 ;;
-		--show|-s) SHOW=1; HIDE=0; shift ;;
+		--show|-s) HIDE=0; shift ;;
 		--dry-run|-d) DRY_RUN=1; shift ;;
 		-*) die "Unknown option $1, --help for usage" ;;
 		*)
-			APPS+=($1)
+			APPS+=("$1")
 			shift
 			;;
 	esac

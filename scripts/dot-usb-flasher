@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Open fzf to select an ISO to flash from ISO_DIR and give it to caligula
 
-Usage: $(basename $0) [OPTIONS] ISO_DIR
+Usage: $(basename "$0") [OPTIONS] ISO_DIR
 
 OPTIONS
   -h, --help  show help menu

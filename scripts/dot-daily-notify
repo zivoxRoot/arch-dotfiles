@@ -6,7 +6,7 @@ usage() {
   cat <<EOF
 Sends a notification to directly launch dot-daily-task
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help  show help menu

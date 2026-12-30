@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Open a rofi picker with hyprland keybinds, enter to launch selected
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help  show help menu
@@ -42,4 +42,4 @@ hyprctl binds -j | jq -r '
       (if .key != "" then .key else "code:\(.keycode)" end)
     ] as $keys
   | "\($keys | join(" + "))\t\(.description)"
-' | column -t -s $'\t' | rofi -dmenu -theme-str 'window { width: 800px; }' -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy -p "Keybinds"
+' | column -t -s $'\t' | rofi -dmenu -theme-str 'window { width: 800px; }' -theme "$HOME/.config/rofi/theme.rasi" -i -matching fuzzy -p "Keybinds"

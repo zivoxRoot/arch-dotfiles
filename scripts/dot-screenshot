@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Take a screenshot
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -n, --help    show help menu
@@ -46,7 +46,7 @@ done
 
 get_dimensions() {
     info "Starting selection with slurp"
-    DIMENSIONS=$(slurp 2>/dev/null) || { dunstify "Screenshot" "Selection aborted"; die "Slurp selection cancelled"; }
+    DIMENSIONS=$(slurp 2>/dev/null) || { info "Screenshot: selection aborted"; if [[ $NOTIFY ]]; then dunstify "Screenshot" "Selection aborted"; fi; die "Slurp selection cancelled"; }
     info "Slurp selection successful"
 }
 
@@ -61,16 +61,18 @@ main() {
   fi
 
   ok "Screenshot taken"
-  choice=$(dunstify -A "edit,Edit" -A "open,Open image" -A "copy,Copy" -A "search,Reverse search" -A "ocr,Get text" "Screenshot taken $TARGET")
+  if [[ $NOTIFY ]]; then
+    choice=$(dunstify -A "edit,Edit" -A "open,Open image" -A "copy,Copy" -A "search,Reverse search" -A "ocr,Get text" "Screenshot taken $TARGET")
 
-  case $choice in
-    edit) satty --filename "$TARGET" --output-filename "$SATTY_TARGET" --init-tool brush --copy-command wl-copy ;;
-    open) imv "$TARGET" ;;
-    copy) wl-copy < "$TARGET" ;;
-    search) dot-reverse-search "$TARGET" ;;
-    ocr) dot-ocr-notify "$TARGET" ;;
-    *) exit 0 ;;
-  esac
+    case $choice in
+      edit) satty --filename "$TARGET" --output-filename "$SATTY_TARGET" --init-tool brush --copy-command wl-copy ;;
+      open) imv "$TARGET" ;;
+      copy) wl-copy < "$TARGET" ;;
+      search) dot-reverse-search "$TARGET" ;;
+      ocr) dot-ocr-notify "$TARGET" ;;
+      *) exit 0 ;;
+    esac
+  fi
 }
 
 main

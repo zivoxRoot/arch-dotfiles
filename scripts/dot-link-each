@@ -18,7 +18,7 @@ usage() {
   cat <<EOF
 Create a symlink for each file and directory in SRC in DEST
 
-Usage: $(basename $0) [OPTIONS] SRC DEST
+Usage: $(basename "$0") [OPTIONS] SRC DEST
 
 OPTIONS
   -h, --help     show help menu

@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Symlinks a file or directory SRC to DEST. Creates DEST if it doesn't exist
 
-Usage: $(basename $0) [OPTIONS] SRC DEST
+Usage: $(basename "$0") [OPTIONS] SRC DEST
 
 OPTIONS
   -h, --help     show help menu

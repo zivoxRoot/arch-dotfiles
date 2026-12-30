@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Send a notification showing the current brightness
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help  show help menu

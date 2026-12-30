@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Install or uninstall packages through a custom TUI
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help    show help menu

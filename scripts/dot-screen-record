@@ -17,12 +17,13 @@ usage() {
   cat <<EOF
 Record the screen
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help    show help menu
   -s, --select  first select a part of the screen to record (defaults to fullscreen recording)
   -n, --notify  send a notification on recording started/stopped
+  --sound       capture sound too
 EOF
 }
 
@@ -44,7 +45,7 @@ while [[ $# -gt 0 ]]; do
     --help|-h) usage; exit 0; ;;
     --select|-s) SELECT=1; shift ;;
     --notify|-n) NOTIFY=1; shift ;;
-    --sound|-s) SOUND=1; shift ;;
+    --sound) SOUND=1; shift ;;
     *) die "Unknown option $1, --help for usage" ;;
   esac
 done

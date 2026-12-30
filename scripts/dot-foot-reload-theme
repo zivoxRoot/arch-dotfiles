@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Reloads all window of the foot terminal
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help   show help menu
@@ -63,8 +63,9 @@ if [[ $# -gt 0 ]]; then
 fi
 
 main() {
+  local seq
   get_theme
-  local seq=$(build_seq)
+  seq=$(build_seq)
   [[ -n "$seq" ]] || die "No color found for theme '$THEME' in $COLORS_PATH"
 
   for pts in /dev/pts/[0-9]*; do

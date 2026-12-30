@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Manage the projects you want to open in tmux
 
-Usage: $(basename $0) [OPTIONS] [TARGET]
+Usage: $(basename "$0") [OPTIONS] [TARGET]
 
 OPTIONS
   -h, --help  help message

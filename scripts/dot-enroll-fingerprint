@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Interactive FZF-based program to manage fingerprints
 
-Usage: $(basename $0) [OPTIONS] [--list | --delete | --verify | --register [FINGER] ]
+Usage: $(basename "$0") [OPTIONS] [--list | --delete | --verify | --register [FINGER] ]
 
 OPTIONS
   -h, --help               show help menu

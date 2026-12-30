@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Search text in an image
 
-Usage: $(basename $0) [OPTIONS] TARGET
+Usage: $(basename "$0") [OPTIONS] TARGET
 
 OPTIONS
   -h, --help    show help menu

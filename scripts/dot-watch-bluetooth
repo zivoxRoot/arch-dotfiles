@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Watch bluetooth (de)connections and send a notification. Use as a daemon
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help  show help menu

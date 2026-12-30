@@ -129,7 +129,8 @@ button:focus > .card {
   background-color: %text-muted%;
   color: %border%;
 }
-EOF)
+EOF
+)
 
 # Read generated-colors.css line by line for color variables
 while read -r line; do
@@ -145,3 +146,4 @@ done <"$GEN_COLORS"
 
 # Write to the final style.css
 echo "$FINAL_CSS" >"$OUTPUT"
+ecoh "stylesheets: [style.css]" > "$YAML_CONFIG"

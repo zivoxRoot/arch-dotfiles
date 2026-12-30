@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Open a foot window with bluetui
 
-Usage: $(basename $0) [OPTIONS]
+Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
   -h, --help  show help menu

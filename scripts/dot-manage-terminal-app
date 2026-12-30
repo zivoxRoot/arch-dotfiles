@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Creates a custom .desktop entry for a TUI
 
-Usage: $(basename $0) [OPTIONS] PROGRAM
+Usage: $(basename "$0") [OPTIONS] PROGRAM
 
 OPTIONS
   -h, --help    show help menu
@@ -75,7 +75,7 @@ create_desktop_app() {
   local out
 
   [[ -n $PROGRAM ]] || die "PROGRAM not set"
-  $(command -v "$PROGRAM" >/dev/null) || die "Program '$PROGRAM' not found"
+  command -v "$PROGRAM" >/dev/null || die "Program '$PROGRAM' not found"
   [[ -n $NAME ]] || NAME="$PROGRAM"
   out="$DESKTOP_APPS_PATH/tui-$PROGRAM.desktop"
   [[ -e "$out" ]] && { info "$out already exists"; exit 0; }
