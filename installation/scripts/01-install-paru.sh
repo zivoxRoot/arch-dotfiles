@@ -15,7 +15,7 @@ fi
 TARGET="$(mktemp -d)"
 trap 'rm -rf "$TARGET"' EXIT
 
-if git clone --quiet --depth=1 https://aur.archlinux.org/paru.git "$TARGET"; then
+if git clone --quiet --depth=1 https://aur.archlinux.org/paru-bin.git "$TARGET"; then
 	ok "Paru repository downloaded"
 else
 	die "Couldn't download paru repository"
