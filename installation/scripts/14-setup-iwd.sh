@@ -9,24 +9,29 @@ SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
 IWD_CONF="/etc/iwd/main.conf"
 IWD_CONTENT=$'[General]\nEnableNetworkConfiguration=true\n\n[Network]\nNameResolvingService=systemd\n'
+changed=false
 
-if systemctl list-unit-files NetworkManager.service &>/dev/null; then
+if systemctl is-enabled -q NetworkManager &>/dev/null || systemctl is-active -q Networkmanager; then
   info "Disabling NetworkManager"
-  sudo systemctl disable --now NetworkManager || true
+  sudo systemctl disable --now NetworkManager
+  changed=true
 fi
 sudo rm -f /etc/NetworkManager/conf.d/wifi_backend.conf
 
-if [[ -e "$IWD_CONF" ]] && [[ $(cat "$IWD_CONF") == "$IWD_CONTENT" ]]; then
+if [[ -e "$IWD_CONF" ]] && [[ $(< "$IWD_CONF") == "$IWD_CONTENT" ]]; then
   info "Iwd already configured"
 else
   info "Writing $IWD_CONF"
   sudo mkdir -p $(dirname "$IWD_CONF")
-  printf '%s\n' "$IWD_CONTENT" | sudo tee "$IWD_CONF" 2>/dev/null
+  printf '%s\n' "$IWD_CONTENT" | sudo tee "$IWD_CONF" >/dev/null
 fi
 
 info "Enabling iwd and systemctl-resolved"
 sudo systemctl enable --now systemd-resolved
-sudo systemctl enable iwd
-sudo systemctl restart iwd
+
+if $changed; then
+  sudo systemctl enable iwd
+  sudo systemctl restart iwd
+fi
 
 sudo ln -sf /run/systemd/resolve/stub.resolv.conf /etc/resolv.conf
