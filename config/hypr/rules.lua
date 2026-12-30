@@ -41,11 +41,20 @@ hl.window_rule({
 })
 
 -- Float terminal apps in popup foot window
+-- Small
 hl.window_rule({
   name = "float-apps",
   match = { class = "popup" },
   float = 1,
   center = 1,
+})
+-- Big
+hl.window_rule({
+  name = "float-apps-big",
+  match = { class = "popup-big" },
+  float = 1,
+  center = 1,
+  size = { "monitor_w * 0.7", "monitor_h * 0.7" },
 })
 
 -- Float satty

@@ -12,18 +12,28 @@ apps=(
 "bluetui|Bluetooth|bluetooth"
 "dot-wallpaper-selector|Wallpapers|preferences-desktop-wallpaper"
 "yazi|Yazi|yazi"
-"hyprmon|Monitors|video-display"
 "dot-usb-flasher|USB flasher|drive-removable-media-usb"
+)
+
+big_apps=(
+"hyprmon|Monitors|video-display"
 "lazydocker|Docker|docker-desktop"
 "htop|Ressources|htop"
 )
 
 main() {
   local entry program name icon
+
   for entry in "${apps[@]}"; do
     IFS='|' read -r program name icon <<< "$entry"
     info "Creating terminal app $name if it doesn't exist"
     dot-manage-terminal-app --name "$name" --icon "$icon" "$program" || warn "Could not create $name"
+  done
+
+  for entry in "${big_apps[@]}"; do
+    IFS='|' read -r program name icon <<< "$entry"
+    info "Creating terminal app $name if it doesn't exist"
+    dot-manage-terminal-app --name "$name" --icon "$icon" --big "$program" || warn "Could not create $name"
   done
 
   echo
