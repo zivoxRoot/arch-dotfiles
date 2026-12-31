@@ -28,3 +28,8 @@ post_hook = "pkill -SIGUSR2 waybar"
 input_path = "./templates/hyprland-share-picker.css"
 output_path = "~/.local/state/dotfiles/hyprland-share-picker.css"
 post_hook = "dot-share-picker-css"
+
+[templates.cursor]
+input_path = "./templates/bibata-cursor.json"
+output_path = "~/.config/bibata/colors.json"
+post_hook = "~/.config/bibata-cursor/cursor_matugen.sh"

@@ -5,7 +5,7 @@ zen-bonsai-browser-bin
 hyprland-preview-share-picker-git
 
 # UI
-bibata-cursor-theme-bin
+bibata-material-cursor-theme-bin
 zsh-pure-prompt
 
 # Utility
