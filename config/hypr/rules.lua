@@ -102,3 +102,12 @@ hl.window_rule({
   center = 1,
   size = { "monitor_w * 0.7", "monitor_h * 0.7" },
 })
+
+-- Float nautilus upload/download
+hl.window_rule({
+  name = "float-nautilus-upload-download",
+  match = { class = "xdg-desktop-portal-gtk" },
+  float = 1,
+  center = 1,
+  size = { "monitor_w * 0.5", "monitor_h * 0.7" },
+})
