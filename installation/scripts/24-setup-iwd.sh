@@ -8,10 +8,10 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 . "$REPO/installation/common.sh"
 
 IWD_CONF="/etc/iwd/main.conf"
-IWD_CONTENT=$'[General]\nEnableNetworkConfiguration=true\n\n[Network]\nNameResolvingService=systemd\n'
+IWD_CONTENT=$'[General]\nEnableNetworkConfiguration=true\n\n[Network]\nNameResolvingService=systemd'
 changed=false
 
-if systemctl is-enabled -q NetworkManager &>/dev/null || systemctl is-active -q Networkmanager; then
+if systemctl is-enabled -q NetworkManager &>/dev/null || systemctl is-active -q NetworkManager; then
   info "Disabling NetworkManager"
   sudo systemctl disable --now NetworkManager
   changed=true
@@ -34,4 +34,4 @@ if $changed; then
   sudo systemctl restart iwd
 fi
 
-sudo ln -sf /run/systemd/resolve/stub.resolv.conf /etc/resolv.conf
+sudo ln -sf /run/systemd/resolve/stub-resolv.conf /etc/resolv.conf
