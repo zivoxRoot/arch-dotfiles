@@ -20,27 +20,33 @@ Manage the projects you want to open in tmux
 Usage: $(basename "$0") [OPTIONS] [TARGET]
 
 OPTIONS
-  -h, --help  help message
-  -a, --add TARGET  add a folder
-  -r, --remove TARGET remove a folder
-  -l, --list list all folders
-  -s, --start launch tmux
+  -h, --help           help message
+  -a, --add TARGET     add a folder
+  -r, --remove TARGET  remove a folder
+  -n, --name NAME      when adding, name the session
+  -l, --list           list all folders
+  -s, --start          launch tmux
 
 TARGET
   Path to the folder to add or remove (defaults to CWD)
+
+NAME
+  Optional name for the tmux session at this path
 EOF
 }
 
 ACTION=""
 TARGET=""
+NAME=""
 STORAGE_FOLDER="$HOME/.config/tmux-sessions"
 STORAGE_FILE="$STORAGE_FOLDER/directories.txt"
 
 while [[ $# -gt 0 ]]; do
   case $1 in
     --help|-h) usage; exit 0 ;;
-    --add|-a) ACTION="add"; shift; if [[ $# -gt 0 ]]; then TARGET=$1; shift; fi ;;
-    --remove|-r) ACTION="remove"; shift; if [[ $# -gt 0 ]]; then TARGET=$1; shift; fi ;;
+    --add|-a) ACTION="add"; shift; if [[ $# -gt 0 && $1 != -* ]]; then TARGET=$1; shift; fi ;;
+    --remove|-r) ACTION="remove"; shift; if [[ $# -gt 0 && $1 != -* ]]; then TARGET=$1; shift; fi ;;
+    --name|-n) shift; if [[ $# -gt 0 ]]; then NAME=$1; shift; fi ;;
     --list|-l) ACTION="list"; shift ;;
     --start|-s) ACTION="start"; shift ;;
     *) die "Unknown action $1"
@@ -52,54 +58,49 @@ touch "$STORAGE_FILE"
 
 session_name() {
   local name
-  name=$(basename "$1")
+  name=${NAME:-$(basename "$1")}
   printf '%s\n' "${name//[.:]/_}"
 }
 
 add() {
-  local other name
+  local dir other name
   TARGET=${TARGET:-.}
   TARGET=$(realpath -e "$TARGET") || die "Path doesn't exist"
   [[ -d $TARGET ]] || die "$TARGET isn't a folder"
-  if grep -Fxq "$TARGET" "$STORAGE_FILE"; then
-    info "$TARGET already listed in the sessions"
-    exit 0
-  fi
   name=$(session_name "$TARGET")
-  while IFS= read -r other; do
-    if [[ $(session_name "$other") == "$name" ]]; then
-      die "Session name '$name' is already used by $other"
+  while IFS=$'\t' read -r dir other; do
+    if [[ "$dir" == "$TARGET" ]]; then
+      info "$TARGET already listed in the sessions"
+      return
     fi
+    [[ "$other" == "$name" ]] && die "Session '$name' is already used by $dir"
   done < "$STORAGE_FILE"
-  info "Adding $TARGET to file"
-  echo "$TARGET" >> "$STORAGE_FILE"
+  printf '%s\t%s\n' "$TARGET" "$name" >> "$STORAGE_FILE"
+  info "Added $TARGET as $name"
 }
 
 remove() {
   local temp
-  TARGET=${TARGET:-.}
-  TARGET=$(realpath -m "$TARGET")
-  if ! grep -Fxq "$TARGET" "$STORAGE_FILE"; then
-    info "$TARGET doesn't exist in the sessions"
-    exit 0
-  fi
+  TARGET=$(realpath -m "${TARGET:-.}")
   temp=$(mktemp)
-  grep -Fxv "$TARGET" "$STORAGE_FILE" > "$temp" || [[ $? -eq 1 ]]
+  t=$TARGET awk -F'\t' '$1 != ENVIRON["t"]' "$STORAGE_FILE" > "$temp"
+  if cmp -s "$temp" "$STORAGE_FILE"; then
+    info "$TARGET doesn't exist in the sessions"
+  else
+    info "Removed $TARGET"
+  fi
   mv "$temp" "$STORAGE_FILE"
-  info "Removed $TARGET"
 }
 
 validate_list() {
-  local temp line
+  local temp dir name
   temp=$(mktemp)
 
-  while IFS= read -r line || [[ -n $line ]]; do
-    if [[ ! -e "$line" ]]; then
-      info "$line doesn't exist anymore, removing it"
-    elif [[ ! -d "$line" ]]; then
-      info "$line isn't a folder, removing it'"
+  while IFS=$'\t' read -r dir name; do
+    if [[ -d "$dir" ]]; then
+      printf '%s\t%s\n' "$dir" "$name" >> "$temp"
     else
-      echo "$line" >> "$temp"
+      info "$dir isn't a folder, removing it'"
     fi
   done < "$STORAGE_FILE"
   mv "$temp" "$STORAGE_FILE"
@@ -114,8 +115,7 @@ start() {
   local dir name
   validate_list
 
-  while IFS= read -r dir || [[ -n $dir ]]; do
-    name=$(session_name "$dir")
+  while IFS=$'\t' read -r dir name; do
     if tmux has-session -t "=$name" 2>/dev/null; then
       info "Session $name already exists, skipping"
       continue
