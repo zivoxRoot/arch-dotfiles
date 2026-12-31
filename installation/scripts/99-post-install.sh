@@ -7,12 +7,9 @@ set -euo pipefail
 SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 . "$SCRIPTS_ROOT/common.sh"
 
-FIRST_INSTALL=1
-STATE_FOLDER="$HOME/.local/state/dotfiles"
-FIRST_INSTALL_FILE="$STATE_FOLDER/not-first-install.txt"
 TARGET="$HOME/POST-INSTALL.md"
 
-[[ -e "$FIRST_INSTALL_FILE" ]] && exit 0
+is_first_install || { info "Not your first install, not writing the guide"; exit 0; }
 
 cat <<'EOF' > "$TARGET"
 # Post install
@@ -57,6 +54,3 @@ In zen browser about:config page, set
 EOF
 
 info "Wrote post install guide at $TARGET"
-
-mkdir -p "$STATE_FOLDER"
-touch "$FIRST_INSTALL_FILE"
