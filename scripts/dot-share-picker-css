@@ -36,6 +36,8 @@ GEN_COLORS="$HOME/.local/state/dotfiles/hyprland-share-picker.css"
 OUTPUT="$TARGET_DIR/style.css"
 YAML_CONFIG="$TARGET_DIR/config.yaml"
 
+mkdir -p "$TARGET_DIR"
+
 [[ ! -f "$GEN_COLORS" ]] && die "Missing generated color theme at $GEN_COLORS"
 
 FINAL_CSS=$(cat <<EOF
