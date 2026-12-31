@@ -2,8 +2,8 @@
 
 # Download the STT model
 
-SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-. "$SCRIPTS_ROOT/common.sh"
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$REPO/installation/common.sh"
 
 set -euo pipefail
 

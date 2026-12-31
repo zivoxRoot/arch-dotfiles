@@ -4,8 +4,8 @@
 
 set -euo pipefail
 
-SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-. "$SCRIPTS_ROOT/common.sh"
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$REPO/installation/common.sh"
 
 if command -v paru >/dev/null 2>&1; then
 	info "paru already installed, exiting script"

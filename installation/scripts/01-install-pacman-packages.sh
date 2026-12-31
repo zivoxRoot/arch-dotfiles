@@ -4,8 +4,8 @@
 
 set -euo pipefail
 
-SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-. "$SCRIPTS_ROOT/common.sh"
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$REPO/installation/common.sh"
 
 info "Installing pacman packages"
-grep -Ev '^[[:space:]]*(#|$)' "$SCRIPTS_ROOT/../packages/packages.txt" | sudo pacman -S --needed --noconfirm -
+grep -Ev '^[[:space:]]*(#|$)' "$REPO/packages/packages.txt" | sudo pacman -S --needed --noconfirm -

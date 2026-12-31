@@ -4,8 +4,8 @@
 
 set -euo pipefail
 
-SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-. "$SCRIPTS_ROOT/common.sh"
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$REPO/installation/common.sh"
 
 IWD_CONF="/etc/iwd/main.conf"
 IWD_CONTENT=$'[General]\nEnableNetworkConfiguration=true\n\n[Network]\nNameResolvingService=systemd\n'

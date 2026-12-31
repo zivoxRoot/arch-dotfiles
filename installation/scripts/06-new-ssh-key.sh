@@ -2,8 +2,8 @@
 
 # Create a new SSH key using the email in ~/.gitconfig
 
-SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-. "$SCRIPTS_ROOT/common.sh"
+REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
+. "$REPO/installation/common.sh"
 
 set -euo pipefail
 
