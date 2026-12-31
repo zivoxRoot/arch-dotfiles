@@ -90,7 +90,8 @@ main() {
 	dot-link-each "$REPO/config" "$HOME/.config" --backup
 
 	# Create default basic ~/.zshrc
-	echo "source ~/.config/zsh/zshrc" > "$HOME/.zshrc"
+  zshrc="$HOME/.zshrc"
+	[[ -f "$zshrc" ]] || echo "source ~/.config/zsh/zshrc" > "$zshrc"
 
 	# Hide unwanted desktop apps
 	show_heading "Hiding default desktop apps we don't want"
