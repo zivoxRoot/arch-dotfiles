@@ -27,13 +27,13 @@ main() {
   for entry in "${apps[@]}"; do
     IFS='|' read -r program name icon <<< "$entry"
     info "Creating terminal app $name if it doesn't exist"
-    dot-manage-terminal-app --name "$name" --icon "$icon" "$program" || warn "Could not create $name"
+    "$HOME/.local/bin/dot-manage-terminal-app" --nocheck --name "$name" --icon "$icon" "$program" || warn "Could not create $name"
   done
 
   for entry in "${big_apps[@]}"; do
     IFS='|' read -r program name icon <<< "$entry"
     info "Creating terminal app $name if it doesn't exist"
-    "$HOME/.local/bin/dot-manage-terminal-app" --name "$name" --icon "$icon" --big "$program" || warn "Could not create $name"
+    "$HOME/.local/bin/dot-manage-terminal-app" --nocheck --name "$name" --icon "$icon" --big "$program" || warn "Could not create $name"
   done
 
   echo
