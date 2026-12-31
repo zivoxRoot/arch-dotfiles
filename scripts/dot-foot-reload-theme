@@ -20,8 +20,9 @@ Reloads all window of the foot terminal
 Usage: $(basename "$0") [OPTIONS]
 
 OPTIONS
-  -h, --help   show help menu
-  -p, --print  print the generated sequence for foot, doesn't theme it
+  -h, --help      show help menu
+  -p, --print     print the generated sequence for foot, doesn't theme it
+  -e, --exec CMD  theme this window, then run CMD
 EOF
 }
 
@@ -58,6 +59,12 @@ if [[ $# -gt 0 ]]; then
     get_theme
     build_seq
     exit 0
+  elif [[ "$1" == "--exec" || "$1" == "-e" ]]; then
+    shift
+    [[ $# -gt 0 ]] || die "--exec needs a command"
+    # a theming failure shouldn't stop the program from starting
+    { get_theme && build_seq; } || warn "Could not apply theme"
+    exec "$@"
   fi
   die "Unknown option $1, --help for usage"
 fi

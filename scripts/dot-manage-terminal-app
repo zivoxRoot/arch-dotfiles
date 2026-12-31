@@ -95,7 +95,7 @@ create_desktop_app() {
 Type=Application
 Name=$NAME
 Icon=$ICON
-Exec=footclient --class=$size -E sh -c $PROGRAM
+Exec=footclient --class=$size -E dot-foot-reload-theme --exec $PROGRAM
 # $IDENTIFICATOR
 EOF
 }
