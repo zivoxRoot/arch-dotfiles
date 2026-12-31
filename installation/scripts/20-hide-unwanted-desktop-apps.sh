@@ -33,4 +33,4 @@ APPS_TO_HIDE=(
   xgpsspeed.desktop
 )
 
-dot-manage-desktop-app "${APPS_TO_HIDE[@]}"
+"$HOME/.local/bin/dot-manage-desktop-app" "${APPS_TO_HIDE[@]}"

@@ -9,7 +9,7 @@ set -euo pipefail
 
 if is_first_install; then
   info "Setting up default wallpaper"
-  dot-switch-wallpaper "$REPO/default.jpg"
+  "$HOME/.local/bin/dot-switch-wallpaper" "$REPO/default.jpg"
 else
   info "Not your first install, not setting up default wallpaper"
 fi
