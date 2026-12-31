@@ -45,6 +45,7 @@ lazygit
 ripgrep
 fd
 bat
+github-cli
 
 # Development tooling
 nodejs
@@ -63,6 +64,9 @@ hyprpicker
 tesseract
 tesseract-data-eng
 tesseract-data-fra
+wireguard-tools
+yt-dlp
+python-mutagen
 
 # Sound
 pipewire
