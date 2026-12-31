@@ -34,6 +34,7 @@ Here are the next steps for you to have your setup completed
 ### Connect to your accounts on
 - Telegram
 - In zen browser to your favorite websites
+- Github CLI: `gh auth login`
 
 ### Restore your files from USB
 - Open the main menu and launch **Backup > Restore from USB** or **Backup > Restore from PI**

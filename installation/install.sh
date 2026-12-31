@@ -100,6 +100,12 @@ main() {
   # Set default wallpaper and theme
   is_first_install && dot-switch-wallpaper "$REPO/default.jpg" >/dev/null 2>&1
 
+	# Launch end scripts
+	show_heading "Launching end scripts"
+	for script in $REPO/installation/end-scripts/*.sh; do
+		launch_script "$script"
+	done
+
 	echo
 	if [[ FAILURES -eq 0 ]]; then
     ok "Installation finished"
