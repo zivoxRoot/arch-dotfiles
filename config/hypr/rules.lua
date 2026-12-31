@@ -19,11 +19,12 @@ hl.window_rule({
   no_focus = true,
 })
 
--- Telegram in workspace 1
+-- Telegram in workspace 1 & hide from screen share
 hl.window_rule({
   name = "telegram-workspace-1",
   match = { class = "org.telegram.desktop" },
   workspace = 1,
+  no_screen_share = 1,
 })
 
 -- Zen browser browser in workspace 2
@@ -33,11 +34,12 @@ hl.window_rule({
   workspace = 2,
 })
 
--- Obsidian in workspace 10
+-- Obsidian in workspace 10 & hide from screen share
 hl.window_rule({
   name = "obsidian-workspace-10",
   match = { class = "md.obsidian.Obsidian" },
   workspace = 10,
+  no_screen_share = 1,
 })
 
 -- Float terminal apps in popup foot window
