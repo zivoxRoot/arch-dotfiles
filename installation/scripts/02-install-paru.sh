@@ -8,7 +8,7 @@ SCRIPTS_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 . "$SCRIPTS_ROOT/common.sh"
 
 if command -v paru >/dev/null 2>&1; then
-	warn "paru already installed, exiting script"
+	info "paru already installed, exiting script"
 	exit 0
 fi
 
