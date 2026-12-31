@@ -7,6 +7,9 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 
 set -euo pipefail
 
+awww-daemon &
+disown
+
 if is_first_install; then
   info "Setting up default wallpaper"
   "$HOME/.local/bin/dot-switch-wallpaper" "$REPO/default.jpg"
