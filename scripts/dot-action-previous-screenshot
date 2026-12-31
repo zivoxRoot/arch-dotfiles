@@ -42,7 +42,7 @@ main () {
   local image action
 
   image=$(find "$TARGET" -type f | fzf --preview 'chafa -f sixel -s ${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES} {}')
-  action=$(echo -e "Open\nEdit\nReverse search\nOCR\nQR code" | rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy -p "What to do")
+  action=$(echo -e "Open\nEdit\nReverse search\nOCR\nQR code" | rofi -dmenu -theme $HOME/.config/rofi/theme.rasi -i -p "What to do")
 
   trap '' HUP
 

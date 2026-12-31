@@ -2,7 +2,7 @@ local mainMod     = "SUPER"
 
 local terminal    = "footclient"
 local fileManager = "nautilus"
-local appMenu     = "pkill rofi || rofi -show drun -theme $HOME/.config/rofi/theme.rasi -i -matching fuzzy"
+local appMenu     = "pkill rofi || rofi -show drun -theme $HOME/.config/rofi/theme.rasi -i"
 local mainMenu    = "dot-main-menu"
 
 -- Apps

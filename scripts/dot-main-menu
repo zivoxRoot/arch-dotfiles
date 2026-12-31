@@ -34,7 +34,7 @@ show_options() {
     warn "No option passed to display in rofi"
     exit 0
   fi
-  pkill rofi || printf "%s\n" "$@" | rofi -dmenu -theme "$HOME/.config/rofi/theme.rasi" -i -matching fuzzy
+  pkill rofi || printf "%s\n" "$@" | rofi -dmenu -theme "$HOME/.config/rofi/theme.rasi" -i
 }
 
 MENUS=(
@@ -151,7 +151,7 @@ main() {
   choice=$(show_options "${MENUS[@]}")
 
   case $choice in
-    "Apps") pkill rofi || rofi -show drun -theme "$HOME/.config/rofi/theme.rasi" -i -matching fuzzy ;;
+    "Apps") pkill rofi || rofi -show drun -theme "$HOME/.config/rofi/theme.rasi" -i ;;
     "Screen capture") menu_screen_capture ;;
     "Backups") menu_backup ;;
     "Appearance") menu_appearance ;;
