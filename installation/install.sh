@@ -87,7 +87,7 @@ main() {
 	# Symlink all config files
 	show_heading "Symlinking configuration files"
 	mkdir -p "$HOME/.config"
-	dot-link-each "$REPO/config" "$HOME/.config"
+	dot-link-each "$REPO/config" "$HOME/.config" --backup
 
 	# Create default basic ~/.zshrc
 	echo "source ~/.config/zsh/zshrc" > "$HOME/.zshrc"
