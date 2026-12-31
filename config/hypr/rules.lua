@@ -32,6 +32,7 @@ hl.window_rule({
   name = "zen-workspace-2",
   match = { class = "zen" },
   workspace = 2,
+  float = 0,
 })
 
 -- Obsidian in workspace 10 & hide from screen share
