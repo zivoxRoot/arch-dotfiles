@@ -14,7 +14,7 @@ for p in "${programs[@]}"; do
 		info "Program $p not installed, skipping"
 		continue
 	fi
-	if sudo pacman -Rns "$p"; then
+	if sudo pacman -Rns --noconfirm "$p"; then
 		info "Removed program $p"
 	else
 		warn "Could not remove program $p"
