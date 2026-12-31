@@ -17,7 +17,7 @@ if [[ -f "$TARGET_DIR/$MODEL_NAME" ]]; then
   info "Model $MODEL_NAME already installed"
 else
   info "Model $MODEL_NAME not installed yet, downloading it"
-  wget "$MODEL_PATH/$MODEL_NAME"
+  wget "$MODEL_PATH/$MODEL_NAME" >/dev/null
   mv "$MODEL_NAME" "$TARGET_DIR/$MODEL_NAME"
   ok "Model $MODEL_NAME downloaded and installed"
 fi
