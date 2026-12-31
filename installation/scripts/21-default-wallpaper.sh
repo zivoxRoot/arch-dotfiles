@@ -7,7 +7,7 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 
 set -euo pipefail
 
-awww-daemon &
+awww-daemon >/dev/null 2>&1 &
 disown
 
 if is_first_install; then
