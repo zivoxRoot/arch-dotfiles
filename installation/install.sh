@@ -97,6 +97,9 @@ main() {
 	show_heading "Hiding default desktop apps we don't want"
 	dot-manage-desktop-app "${APPS_TO_HIDE[@]}"
 
+  # Set default wallpaper and theme
+  is_first_install && dot-switch-wallpaper "$REPO/default.jpg" >/dev/null 2>&1
+
 	echo
 	if [[ FAILURES -eq 0 ]]; then
     ok "Installation finished"
