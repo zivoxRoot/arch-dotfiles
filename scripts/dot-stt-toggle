@@ -15,7 +15,7 @@ die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
 
 usage() {
   cat <<EOF
-Open a foot window with bluetui
+Toggle speech to text
 
 Usage: $(basename "$0") [OPTIONS]
 
