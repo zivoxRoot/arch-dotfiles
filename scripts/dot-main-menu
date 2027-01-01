@@ -84,17 +84,17 @@ menu_backup() {
   local options choice
   options=(
   "Backup to PI"
-  "Backup to USB"
   "Restore from PI"
+  "Backup to USB"
   "Restore from USB"
 )
   choice=$(show_options "${options[@]}")
 
   case $choice in
     "Backup to PI") notify-send "Backup to PI" ;;
-    "Backup to USB") notify-send "Backup to USB" ;;
     "Restore from PI") notify-send "Restore from PI" ;;
-    "Restore from USB") notify-send "Restore from USB" ;;
+    "Backup to USB") footclient --class=popup dot-foot-reload-theme --exec dot-manage-usb --backup ;;
+    "Restore from USB") footclient --class=popup dot-foot-reload-theme --exec dot-manage-usb ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }
