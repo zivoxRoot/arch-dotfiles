@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Backup a set of folders to a PI, needs its IP address
+
+Usage: $(basename "$0") [OPTIONS]
+
+OPTIONS
+  -h, --help  show help menu
+EOF
+}
+
+SRC="${SRC:-$HOME}"
+REMOTE="theophile@pi5.local"
+MOUNTPOINT="${MOUNTPOINT-/mnt/data}"
+FILTER="${FILTER:-$HOME/.config/dotfiles/filters.txt}"
+DEST="${DEST:-$MOUNTPOINT/backups/laptop}"
+STATE="$HOME/.local/state/backup-pi"
+KEEP_ALL_DAYS=7
+KEEP_DAILY_DAYS=30
+DEBUG_COMMAND="journalctl --user -u backup-to-pi"
+
+mkdir -p "$STATE"
+mkdir -p "$(dirname "$FILTER")"
+
+[[ "${1:-}" == "--help" || "${1:-}" == "-h" ]] && { usage; exit 0; }
+
+[[ -f "$FILTER" ]] || die "Filter file at $FILTER doesn't exist"
+
+on_exit() {
+  local rc
+  rc=$?
+  if (( rc != 0 )); then
+    dunstify -u critical "Backup failed" "$DEBUG_COMMAND"
+  fi
+}
+trap on_exit EXIT
+
+# Block two runs at the same time
+exec 9>"$STATE/lock"
+if ! flock -n 9; then warn "Another backup is already running"; exit 0; fi
+
+# Run on the PI or locally
+run() {
+  if [[ -n $REMOTE ]]; then
+    # shellcheck disable=SC2029
+    ssh "$REMOTE" "$*"
+  else
+    "$@"
+  fi
+}
+
+if [[ -n "$MOUNTPOINT" ]] && ! run mountpoint -q "$MOUNTPOINT"; then
+  die "Mount point $MOUNTPOINT is not mounted on the target"
+fi
+
+run mkdir -p "$DEST"
+
+dunstify "Backup started"
+
+# Link to latest backup if exists
+LINK=()
+run test -e "$DEST/latest" && LINK=(--link-dest="$DEST/latest")
+
+# Rsync into hidden dir
+rsync -aH --partial --delete --delete-excluded --info=stats1 \
+--filter="merge $FILTER" \
+"${LINK[@]}" \
+"$SRC/" "${REMOTE:+$REMOTE:}$DEST/.inprogress/"
+
+# Publish - only reached if rsync succeeds
+NAME=$(date +%F_%H%M%S)
+run mv "$DEST/.inprogress" "$DEST/$NAME"
+run ln -sfn "$NAME" "$DEST/latest"
+
+# Store last success
+date +%F > "$STATE/last-success"
+ok "Snapshot $NAME done."
+
+# Keep newest per day for a while, then newest per month, remove others
+prune() {
+  local all_cut daily_cut snap day key
+  local -A seen=()
+
+  all_cut=$(date -d "$KEEP_ALL_DAYS days ago" +%F)
+  daily_cut=$(date -d "$KEEP_DAILY_DAYS days ago" +%F)
+  mapfile -t snaps < <(run ls -1 "$DEST" | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{6}$' | sort -r)
+
+  for snap in "${snaps[@]}"; do
+    day="${snap%%_*}"
+    [[ ! "$day" < "$all_cut" ]] && continue
+    if [[ "$day" < "$daily_cut" ]]; then key="${day:0:7}"; else key="$day"; fi
+    if [[ -n "${seen[$key]-}" ]]; then
+      info "Pruning $snap"
+      run rm -rf "$DEST/$snap"
+    else
+      seen[$key]=1
+    fi
+  done
+}
+
+prune || warn "Pruning failed (backup itself is fine)"
+
+# Call telegram notification script on PI
+# shellcheck disable=SC2016
+run '$HOME/scripts/post-backup.sh | $HOME/scripts/send-telegram-message.sh' || warn "Could not call telegram notify script on PI"
+
+dunstify "Backup done" "Snapshot $NAME is on the PI"
