@@ -91,7 +91,7 @@ menu_backup() {
   choice=$(show_options "${options[@]}")
 
   case $choice in
-    "Backup to PI") notify-send "Backup to PI" ;;
+    "Backup to PI") dot-backup-to-pi ;;
     "Restore from PI") notify-send "Restore from PI" ;;
     "Backup to USB") footclient --class=popup dot-foot-reload-theme --exec dot-manage-usb --backup ;;
     "Restore from USB") footclient --class=popup dot-foot-reload-theme --exec dot-manage-usb ;;
