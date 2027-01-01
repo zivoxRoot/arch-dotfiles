@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+NOTIFY=0
+notify() {
+  (( NOTIFY == 1 )) || return 0
+  dunstify "Backup to USB" "$*" || true
+}
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; notify "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; notify "$*"; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; notify "ERROR: $*"; exit 1; }
+
+usage() {
+  cat <<EOF
+Copies Documents, Music, Pictures, and Videos on a USB key
+
+Usage: $(basename "$0") [OPTIONS] TARGET
+
+OPTIONS
+  -h, --help    show help menu
+  -n, --notify  send notifications
+
+TARGET
+  The USB mount point to copy files to
+EOF
+}
+
+SRC="$HOME"
+USB=""
+DIRS=(Documents Music Pictures Videos)
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --notify|-n) NOTIFY=1; shift ;;
+    -*) die "Unknown option $1, --help for usage" ;;
+    *) [[ -z $USB ]] || die "TARGET set multiple times"; USB="$1"; shift ;;
+  esac
+done
+
+if (( NOTIFY )); then
+  command -v dunstify >/dev/null || warn "dunstify is missing, no notifications"
+fi
+
+[[ -n $USB ]] || { usage >&2; exit 1; }
+DEST="$USB/backup-laptop"
+
+# Verify sources are valid
+SOURCES=()
+for d in "${DIRS[@]}"; do
+  if [[ -d $SRC/$d ]]; then
+    SOURCES+=("$SRC/./$d")
+  else
+    warn "$SRC/$d not found, skipping"
+  fi
+done
+(( ${#SOURCES[@]} )) || die "Nothing to copy"
+
+for cmd in rsync findmnt mountpoint numfmt; do
+  command -v "$cmd" >/dev/null || die "$cmd is missing"
+done
+
+mountpoint -q "$USB" || die "$USB isn't mounted (check with lsblk -f)"
+
+FILTERS=( \
+  --filter='- .stversions/' \
+  --filter='- .stfolder/' \
+  --filter='- /Pictures/Screenshots/' \
+  --filter='- /Videos/Recordings/' \
+  --filter='- /Documents/vault/.obsidian/')
+
+# Type of USB key
+FSTYPE=$(findmnt -no FSTYPE --mountpoint "$USB" | tail -n1)
+case "$FSTYPE" in
+  vfat|exfat|ntfs*|fuseblk)
+    OPTS=(-rt --modify-window=2)
+    warn "Key in $FSTYPE, permissions and symbolic links might not be kept"
+    if [[ $FSTYPE == "vfat" ]]; then
+      warn "FAT32 refuses files more than 4 Go"
+    fi
+    ;;
+  *) OPTS=(-aH) ;;
+esac
+
+# Verify space on TARGET
+mkdir -p "$DEST" || die "Couldn't write on TARGET"
+need=$(rsync "${OPTS[@]}" -R -n --stats --no-h "${FILTERS[@]}" "${SOURCES[@]}" "$DEST/" \
+  | sed -n 's/^Total transferred file size: \([0-9]*\).*/\1/p')
+avail=$(df -B1 --output=avail "$USB" | tail -n1 | tr -d ' ')
+info "To copy: $(numfmt --to=iec "$need")    Empty space on TARGET: $(numfmt --to=iec "$avail")"
+(( need <= avail )) || die "Not enough place on TARGET"
+
+# Copy
+rc=0
+rsync "${OPTS[@]}" -R --partial --info=progress2 "${FILTERS[@]}" "${SOURCES[@]}" "$DEST/" || rc=$?
+info "Writing on TARGET, don't remove it..."
+notify "Writing on TARGET, don't remove it..."
+sync
+(( rc == 0 )) || die "Rsync gave errors (code $rc, see above): incomplete copy"
+
+ok "Writing to TARGET finished"
