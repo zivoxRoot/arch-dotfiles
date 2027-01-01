@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Interactively restore (default) or backup home folders to USB
+
+Usage: $(basename "$0") [OPTIONS] TARGET
+
+OPTIONS
+  -h, --help      show help menu
+  -b, --backup    backup from ~ to USB
+
+TARGET
+  The USB mount point to copy files to or from
+EOF
+}
+
+USB=""
+BACKUP=0
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --backup|-b) BACKUP=1; shift ;;
+    -*) die "Unknown option $1, --help for usage" ;;
+    *) [[ -z $USB ]] || die "TARGET set multiple times"; USB="$1"; shift ;;
+  esac
+done
+
+for cmd in fzf dot-backup-to-usb dot-restore-from-usb; do
+  command -v "$cmd" >/dev/null || die "$cmd is missing"
+done
+
+# Let user choose the USB mountpoint to use
+if [[ -z "$USB" ]]; then
+  USB=$(find /run/media/"$USER" -mindepth 1 -maxdepth 1 -type d | fzf) || die "No USB selected"
+fi
+
+# Call the script
+if (( BACKUP )); then
+  dot-backup-to-usb --notify "$USB"
+else
+  dot-restore-from-usb --dry-run "$USB" || die "Error during restore dry run"
+  read -rp "Restore for real? [y/N] " choice
+  if [[ $choice != [yY] ]]; then
+    info "Restore aborted"
+    exit 0
+  else
+    dot-restore-from-usb --notify "$USB"
+  fi
+fi
