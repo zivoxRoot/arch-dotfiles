@@ -121,7 +121,7 @@ menu_screen_capture() {
     "Screen recording (with sound)") dot-screen-record --notify --sound ;;
     "Selection recording (with sound)") dot-screen-record --notify --select --sound ;;
     "Color picker") c=$(hyprpicker --format hex) && wl-copy "$c" && dunstify "Color picker" "Copied $c to clipbaord" ;;
-    "Act on previous screenshot") footclient -E --class=popup dot-action-previous-screenshot ;;
+    "Act on previous screenshot") footclient --class=popup dot-foot-reload-theme --exec dot-action-previous-screenshot ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }
@@ -137,11 +137,11 @@ menu_packages() {
   choice=$(show_options "${options[@]}")
 
   case $choice in
-    "Install package") footclient --class=popup -E sh -c 'dot-manage-package' ;;
-    "Remove package") footclient --class=popup -E sh -c 'dot-manage-package --remove' ;;
+    "Install package") footclient --class=popup dot-foot-reload-theme --exec dot-manage-package ;;
+    "Remove package") footclient --class=popup dot-foot-reload-theme --exec dot-manage-package --remove ;;
     "Update all packages") paru -Syu --noconfirm ;;
-    "Add custom terminal app") footclient --class=popup -E sh -c "dot-manage-terminal-app --tui" ;;
-    "Remove custom terminal app")  footclient --class=popup -E sh -c "dot-manage-terminal-app --remove --tui" ;;
+    "Add custom terminal app") footclient --class=popup dot-foot-reload-theme --exec dot-manage-terminal-app --tui ;;
+    "Remove custom terminal app")  footclient --class=popup dot-foot-reload-theme --exec dot-manage-terminal-app --remove --tui ;;
     *) notify-send "Doesn't exist" ;;
   esac
 }
