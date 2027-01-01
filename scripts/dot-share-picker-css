@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 
-# Themes the hyprland-preview-share-picker dialog based on matugen theme
-# 
-# Usage: $(basename $0) [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-
 set -euo pipefail
 
 if [ -t 1 ]; then

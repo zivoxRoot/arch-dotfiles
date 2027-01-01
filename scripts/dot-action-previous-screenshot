@@ -1,12 +1,5 @@
 #!/usr/bin/env bash
 
-# Opens fzf to choose from previous screenshots, then opens rofi to select action from a list
-# 
-# Usage: $0 [OPTIONS]
-# 
-# OPTIONS
-# --help | -h: show help menu
-
 set -euo pipefail
 
 if [ -t 1 ]; then
