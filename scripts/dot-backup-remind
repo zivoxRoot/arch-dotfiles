@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+usage() {
+  cat <<EOF
+Sends a notification to directly start a backup-to-pi
+
+Usage: $(basename "$0") [OPTIONS]
+
+OPTIONS
+  -h, --help  show help menu
+EOF
+}
+
+if [[ $# -gt 0 ]]; then
+  [[ "$1" == "--help" || "$1" == "-h" ]] && usage; exit 0
+fi
+
+STATE="$HOME/.local/state/backup-pi"
+
+# Exit if daily backup has already been done
+[[ "$(cat "$STATE/last-success" 2>/dev/null)" == "$(date +%F)" ]] && exit 0
+
+action=$(dunstify -u critical -A "default,Backup up now" \
+    "Backup reminder" "Back up to the PI?" || true)
+
+[[ $action == "default" ]] && dot-backup-to-pi --notify
