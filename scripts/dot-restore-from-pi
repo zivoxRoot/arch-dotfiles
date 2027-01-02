@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+NOTIFY=0
+notify() {
+  (( NOTIFY == 1 )) || return 0
+  dunstify "Restore from PI" "$*" || true
+}
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; notify "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; notify "$*"; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; notify "ERROR: $*"; exit 1; }
+
+usage() {
+  cat <<EOF
+Restore personal files from PI
+
+Usage: $(basename "$0") [OPTIONS] TARGET
+
+OPTIONS
+  -h, --help     show help menu
+  -n, --notify   send notifications
+
+TARGET
+  Where to restore files to (default: $HOME)
+EOF
+}
+
+REMOTE="theophile@pi5.local"
+DEST="/mnt/data/backups/laptop"
+TARGET=${TARGET:-$HOME}
+HAVE_TARGET=0
+SUB="${SUB:-}"
+SUB="${SUB%/}"
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    --notify|-n) NOTIFY=1; shift ;;
+    -*) die "Unknown option $1, --help for usage" ;;
+    *) (( HAVE_TARGET )) || die "TARGET set multiple times"; TARGET="$1"; HAVE_TARGET=1; shift ;;
+  esac
+done
+
+if (( NOTIFY )); then
+  command -v dunstify >/dev/null || warn "dunstify is missing, no notifications"
+fi
+
+for cmd in rsync fzf less; do
+  command -v "$cmd" >/dev/null || die "$cmd is missing"
+done
+
+list=$(ssh "$REMOTE" "ls -1 '$DEST'") || die "Could not list previous backups"
+list=$(grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}_[0-9]{6}$' <<<"$list" | sort -r) || die "No snapshot found"
+
+snap=$(fzf --prompt="Restore which backup?" --preview="ssh $REMOTE ls -A '$DEST'/{}/'$SUB'" <<<"$list") || exit 0
+
+from="$REMOTE:$DEST/$snap/${SUB:+$SUB/}"
+to="$TARGET/${SUB:+$SUB/}"
+opts=(-aH --update --partial --mkpath)
+
+# Preview
+plan=$(mktemp)
+trap 'rm -f "$plan"' EXIT
+rsync "${opts[@]}" --dry-run --itemize-changes "$from" "$to" > "$plan"
+[[ -s "$plan" ]] || { warn "Nothing to restore"; exit 0; }
+sed -E \
+  -e "s/^(>f|cd|cL)\++ /${C_G}[added]${C_0}    /" \
+  -e "s/^(>f|cL)[^ ]+ /${C_Y}[modified]${C_0} /" \
+  -e "s/^\.[fdL][^ ]+ /[metadata] /" \
+  "$plan" | less -R
+
+read -rp "Restore $snap into $to? [y/N] " choice
+[[ "$choice" == [yY] ]] || exit 0
+
+info "Starting restore from PI"
+notify "Starting restore from PI"
+
+rsync "${opts[@]}" --info=progress2 "$from" "$to" || die "Restore failed"
+
+ok "Restore finished"
