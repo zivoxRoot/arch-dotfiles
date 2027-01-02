@@ -1,7 +1,7 @@
 local mainMod = "SUPER"
 
 -- Tiling
-hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle float" })
+hl.bind(mainMod .. " + I", hl.dsp.window.float({ action = "toggle" }), { description = "Toggle float" })
 hl.bind(mainMod .. " + U", hl.dsp.layout("togglesplit"), { description = "Toggle split" })
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ "fullscreen", "toggle" }), { description = "Toggle fullscreen" })
 

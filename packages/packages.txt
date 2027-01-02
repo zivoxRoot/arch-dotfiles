@@ -33,6 +33,7 @@ xdg-desktop-portal-gtk
 adw-gtk-theme
 qt6ct
 udiskie
+cliphist
 
 # Development
 tmux

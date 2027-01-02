@@ -9,6 +9,10 @@ hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("dunstctl close-all"), { desc
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd("dunstctl context"),
   { description = "Show list of action of current notifications" })
 
+-- Clipboard
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("footclient --class=popup dot-foot-reload-theme --exec dot-clipboard-manager"),
+  { description = "Opens the clipboard manager" })
+
 -- STT
 hl.bind(mainMod .. " + S", hl.dsp.exec_cmd("dot-stt-toggle fr"), { description = "Toggle speech to text in french" })
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd("dot-stt-toggle en"),
