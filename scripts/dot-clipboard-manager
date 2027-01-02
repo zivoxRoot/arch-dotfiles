@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+if [ -t 1 ]; then
+	C_R=$'\e[31m'; C_G=$'\e[32m'; C_Y=$'\e[33m'; C_B=$'\e[34m'; C_0=$'\e[0m'
+else
+	C_R=''; C_G=''; C_Y=''; C_B=''; C_0=''
+fi
+
+info() { printf "%s==>%s %s\n" "$C_B" "$C_0" "$*"; }
+ok()   { printf "%s ok%s %s\n" "$C_G" "$C_0" "$*"; }
+warn() { printf "%s !!%s %s\n" "$C_Y" "$C_0" "$*" >&2; }
+die()  { printf "%sERROR:%s %s\n" "$C_R" "$C_0" "$*" >&2; exit 1; }
+
+usage() {
+  cat <<EOF
+Select a clipboard entry in a fzf menu
+
+Usage: $(basename "$0") [OPTIONS]
+
+OPTIONS
+  -h, --help  show help menu
+EOF
+}
+
+[[ "${1:-}" == "--help" || "${1:-}" == "-h" ]] && { usage; exit 0; }
+
+preview() {
+  local line img_re size
+  line="$1"
+  img_re='\[\[ binary data .*(png|jpe?g|gif|bmp|webp)'
+  size="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}"
+
+  if [[ $line =~ $img_re ]]; then
+    cliphist decode <<<"$line" | chafa --size="$size" -
+  else
+    cliphist decode <<<"$line"
+  fi
+}
+
+if [[ ${1:-} == preview ]]; then
+  preview "$2"
+  exit
+fi
+
+sel=$(cliphist list | fzf \
+  --delimiter=$'\t' --with-nth=2.. --no-sort \
+  --preview="$(printf '%q' "$0") preview {}" \
+  --preview-window='right,60%,wrap') || exit 0
+
+cliphist decode <<<"$sel" | setsid -f wl-copy
