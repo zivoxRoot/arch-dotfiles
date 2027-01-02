@@ -7,12 +7,9 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 
 set -euo pipefail
 
-if ! systemctl is-enabled libvirtd >/dev/null 2>&1; then
-  info "Enabling libvirtd"
-  sudo systemctl enable --now libvirtd
-else
-  info "Service already enabled: libvirtd"
-fi
+info "Using socket activation for libvirtd"
+sudo systemctl disable libvirtd.service
+sudo systemctl enable --now libvirtd.socket
 
 # Start libvirt default network
 info "Enabling libvirt default network"
@@ -21,13 +18,8 @@ if [[ $(sudo virsh -c qemu:///system net-list --name) != *default* ]]; then
   sudo virsh -c qemu:///system net-start default
 fi
 
-# Add user in libvirt group
-if [[ $(groups) == *libvirt* ]]; then
-  info "User already in libvirt group, exiting"
-else
-  sudo usermod -aG libvirt "$USER"
-  info "Added user $USER to group libvirt"
-fi
+sudo usermod -aG libvirt "$USER"
+info "Added user $USER to group libvirt"
 
 # Make docker not drop packets for VMs
 DROPIN="/etc/systemd/system/docker.service.d/libvirt.conf"

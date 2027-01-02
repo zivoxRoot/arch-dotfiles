@@ -7,18 +7,9 @@ REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
 
 set -euo pipefail
 
-if [[ $(systemctl is-active docker.service) == "active" ]]; then
-  info "Docker already running"
-else
-  sudo systemctl enable --now docker.service
-  info "Started docker service"
-fi
+sudo systemctl disable docker.service containerd.service
+sudo systemctl enable docker.socket
+info "Docker will start on first use"
 
-# Add user in group
-if [[ $(groups) == *docker* ]]; then
-  info "User already in docker group, exiting"
-  exit 0
-else
-  sudo usermod -aG docker "$USER"
-  info "Added user $USER to group docker"
-fi
+sudo usermod -aG docker "$USER"
+info "Added user $USER to group docker"
